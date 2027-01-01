@@ -274,6 +274,7 @@ export default config({
         venue: fields.text({ label: 'Journal / organisation', multiline: true }),
         period: fields.text({ label: 'Period' }),
         desc: fields.text({ label: 'Note' }),
+        url: fields.text({ label: 'Link (optional)' }),
         order: fields.integer({ label: 'Order', defaultValue: 0 }),
       },
     }),

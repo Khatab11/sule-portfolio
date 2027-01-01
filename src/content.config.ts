@@ -139,6 +139,7 @@ const service = defineCollection({
     venue: z.string().optional(),
     period: z.string().optional(),
     desc: z.string().optional(),
+    url: z.string().optional(),
     order: z.number().default(0),
   }),
 });
