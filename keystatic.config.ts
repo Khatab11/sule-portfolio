@@ -127,6 +127,7 @@ export default config({
             { label: 'Sharenting', value: 'sharenting' },
             { label: 'Phubbing', value: 'phubbing' },
             { label: 'Social Media Addiction', value: 'social-media-addiction' },
+            { label: 'Technology in Education', value: 'technology-in-education' },
           ],
           defaultValue: '',
         }),

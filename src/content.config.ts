@@ -30,7 +30,7 @@ const publications = defineCollection({
     index: z.string().optional(),
     pubType: z.enum(['article', 'chapter', 'book']).default('article'),
     trackId: z
-      .enum(['sofalizing', 'sharenting', 'phubbing', 'social-media-addiction'])
+      .enum(['sofalizing', 'sharenting', 'phubbing', 'social-media-addiction', 'technology-in-education'])
       .optional(),
     featured: z.boolean().default(false),
     order: z.number().default(0),

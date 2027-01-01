@@ -11,6 +11,12 @@ const heroSubtitle = settings?.heroSubtitle ?? 'Associate Professor of Education
 const welcomeMessage = settings?.welcomeMessage ?? "Welcome to my academic portfolio.";
 const publicationCount = settings?.publicationCount ?? '90+';
 const siteName = settings?.name ?? 'Şule Betül Tosuntaş Abdellah';
+const projectCount = (await getCollection('projects')).length;
+const heroStats = [
+  { value: publicationCount, label: 'Publications' },
+  { value: settings?.citations ?? '', label: 'Citations' },
+  { value: String(projectCount), label: 'Research projects' },
+].filter(s => s.value);
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const latestPosts = allPosts
@@ -89,6 +95,26 @@ const featuredPubs = (await getCollection('publications'))
 
         <!-- Title -->
         <p class="text-base sm:text-lg text-[#6B6B6B] mb-10 leading-relaxed" set:html={heroSubtitle.replace(/\n/g, '<br />')}></p>
+
+        <!-- Key figures -->
+        <div class="flex flex-wrap justify-center gap-x-12 gap-y-5 mb-10">
+          {heroStats.map(({ value, label }) => (
+            <div class="text-center">
+              <p class="font-display font-700 text-3xl text-[#000000] tabular-nums">{value}</p>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-[#6B6B6B] mt-1">{label}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Primary actions -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="/publications" class="inline-flex items-center px-6 py-3 bg-[#000000] text-white font-semibold text-sm hover:bg-[#2F2F2F] transition-colors duration-200 min-h-[44px]">
+            Publications
+          </a>
+          <a href="/contact" class="inline-flex items-center px-6 py-3 border border-[#000000] text-[#000000] font-semibold text-sm hover:bg-white transition-colors duration-200 min-h-[44px]">
+            Collaborate
+          </a>
+        </div>
 
 
       </div>
