@@ -1,38 +1,45 @@
 ---
 title: "Sharenting and the Privacy We Trade Away for Our Children"
 date: 2025-06-18
-description: "When parents publicly share photos and information about their children on social media, who bears the cost? A look at the psychological drivers and privacy risks behind sharenting."
+description: "When parents publicly share photos and information about their children on social media, who bears the cost? A look at what the research says about sharenting and children's privacy."
 image: "/images/track-sharenting.webp"
 tags: ["sharenting", "privacy", "parenting", "social media"]
 ---
 
-Every day, millions of parents post photos of their children online — a first step, a birthday cake, a school play. This practice has a name: **sharenting** — a blend of "sharing" and "parenting." While it feels natural and even joyful in the moment, the cumulative implications for children's privacy are only beginning to be understood.
+Every day, parents post photos of their children online: a first step, a birthday cake, a school play. This practice has a name, **sharenting**, a blend of "sharing" and "parenting." It feels natural and even joyful in the moment, but its cumulative implications for children's privacy are only beginning to be understood.
 
-## The Scale of the Phenomenon
+## A Growing Phenomenon
 
-Research suggests that by the time a child turns five, parents will have posted an average of over 1,000 images of them online. These images — along with names, school details, locations, and developmental milestones — form a digital record that the child had no part in creating and cannot easily erase.
+In a systematic review published in 2024, Mark D. Griffiths and I examined 61 empirical studies on sharenting. The review points to the growing prevalence of the practice. What parents share, such as photos, names, school details, locations and milestones, forms a digital record that the child had no part in creating and cannot easily erase.
 
-## What Drives Sharenting?
+## What Does the Research Look At?
 
-In my studies, I have examined the psychological and social motivations behind sharenting behavior. The most common drivers include:
+The studies we reviewed fell into six themes: the characteristics of sharenting, children's privacy, professional sharenting, children's perspectives, factors affecting sharenting, and social media dilemmas.
 
-- **Social validation** — likes and comments provide immediate positive reinforcement
-- **Community building** — parents connect with others going through similar experiences
-- **Memory-keeping** — digital platforms serve as informal family archives
-- **Identity expression** — sharing parenthood is increasingly part of curating one's public self
+Motivations that are commonly discussed in this literature include:
 
-Notably, darker personality traits — particularly narcissism — emerge as significant predictors of higher sharenting frequency, even when controlling for general social media use.
+- **Social validation**: likes and comments are rewarding
+- **Community building**: parents connect with others going through similar experiences
+- **Memory-keeping**: platforms serve as informal family archives
+- **Identity expression**: sharing parenthood is part of how people present themselves
+
+To measure the behavior more precisely, we developed the Sharenting Behavior Scale with 1,483 parents. In that study, sharenting was positively associated with fear of missing out, social presence and social media addiction.
 
 ## The Privacy Costs
 
-The risks are layered. In the short term, children's images can be extracted from context and misused. In the longer term, children grow up with a pre-existing digital identity — one shaped entirely by others — before they are developmentally capable of consenting to or managing it.
+The risks are layered. Images and information shared about a child can be taken out of context and reused by others. Over the longer term, children grow up with a digital identity that was shaped by other people before they were able to consent to it or manage it.
 
-There is also a relational dimension: several studies document adolescents expressing deep resentment when they discover how much of their childhood was made public without their knowledge.
+There is also a relational dimension. Research on children's own perspectives, one of the themes in our review, shows that young people do not always agree with what their parents share about them.
 
 ## A Call for Thoughtful Practice
 
-This is not an argument against sharing family life online. It is an argument for pausing before posting — asking not just "do I want to share this?" but "does my child's future self benefit from this being permanent and public?"
+This is not an argument against sharing family life online. It is an argument for pausing before posting, and asking not just "do I want to share this?" but "does my child's future self benefit from this being permanent and public?"
 
 The conversation around sharenting is ultimately a conversation about digital consent, and it is one our culture is still learning to have.
 
 For related publications, visit the [Publications](/publications#sharenting) page.
+
+## Sources
+
+- Tosuntaş, Ş. B., & Griffiths, M. D. (2024). Sharenting: A systematic review of the empirical literature. *Journal of Family Theory & Review, 16*(3), 525–562. [https://doi.org/10.1111/jftr.12566](https://doi.org/10.1111/jftr.12566)
+- Tosuntaş, Ş. B., & Griffiths, M. D. (2026). Development and validation of the Sharenting Behavior Scale among parents. *Behavioral Sciences, 16*(8), 1416. [https://doi.org/10.3390/bs16081416](https://doi.org/10.3390/bs16081416)
