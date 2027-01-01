@@ -2,7 +2,7 @@
 title: "What Is Sofalizing? Understanding the Post-Pandemic Shift in Social Behavior"
 date: 2025-03-10
 description: "Sofalizing — interacting with others online from the comfort of home — has become a defining behavioral pattern among emerging adults after the pandemic. Here is what the research tells us."
-image: "/images/track-sofalizing.png"
+image: "/images/track-sofalizing.webp"
 tags: ["sofalizing", "digital behavior", "social media"]
 ---
 

@@ -19,7 +19,7 @@ import Footer from '../components/Footer.astro';
         <h1 class="font-display font-700 text-3xl sm:text-4xl text-[#000000] mb-2">
           Search the Site
         </h1>
-        <p class="text-[#949494] text-sm">
+        <p class="text-[#6B6B6B] text-sm">
           Find publications, blog posts, and research across this site instantly.
         </p>
       </div>
@@ -33,16 +33,43 @@ import Footer from '../components/Footer.astro';
   <Footer />
 </Layout>
 
-<!-- Pagefind UI — index is generated at build time by `pagefind --site dist` -->
+<!-- Pagefind UI — the index is generated at build time by
+     `pagefind --site .vercel/output/static` (see package.json). -->
 <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-<script src="/pagefind/pagefind-ui.js" type="text/javascript"></script>
 <script>
-  // @ts-ignore
-  new PagefindUI({
-    element: '#search',
-    showSubResults: true,
-    resetStyles: false,
-  });
+  // Loads the Pagefind script on demand, so search also works when the page
+  // is reached through client-side navigation (ClientRouter).
+  function loadPagefind(): Promise<void> {
+    if ((window as any).PagefindUI) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/pagefind/pagefind-ui.js';
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('Pagefind assets not found'));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function initSearch() {
+    const el = document.getElementById('search');
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = 'true';
+    try {
+      await loadPagefind();
+      new (window as any).PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        resetStyles: false,
+      });
+    } catch {
+      // The index only exists in production builds (not in `npm run dev`).
+      el.innerHTML =
+        '<p class="text-sm text-[#6B6B6B]">Search is unavailable right now. Please use the Publications and Blog pages.</p>';
+    }
+  }
+
+  initSearch();
+  document.addEventListener('astro:page-load', initSearch);
 </script>
 
 <style>

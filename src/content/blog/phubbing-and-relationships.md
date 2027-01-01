@@ -2,7 +2,7 @@
 title: "Phubbing: When Your Phone Becomes a Third Party in Every Conversation"
 date: 2025-09-04
 description: "Phubbing — snubbing someone in favor of your phone during a face-to-face interaction — is quietly eroding the quality of our relationships. Here is what the evidence shows."
-image: "/images/track-phubbing.png"
+image: "/images/track-phubbing.webp"
 tags: ["phubbing", "relationships", "smartphone", "digital behavior"]
 ---
 

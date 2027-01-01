@@ -5,7 +5,7 @@ import Footer  from '../components/Footer.astro';
 import { getCollection, getEntry } from 'astro:content';
 
 const settings = (await getEntry('siteSettings', 'settings'))?.data;
-const heroImage = settings?.heroImage ?? '/images/sule.png';
+const heroImage = settings?.heroImage ?? '/images/heroImage.png';
 const heroGreeting = settings?.heroGreeting ?? "Hey, I'm Şule 👋";
 const heroSubtitle = settings?.heroSubtitle ?? 'Associate Professor of Educational Sciences at Bursa Uludağ Üniversitesi';
 const welcomeMessage = settings?.welcomeMessage ?? "Welcome to my academic portfolio.";
@@ -56,7 +56,7 @@ const featuredPubs = (await getCollection('publications'))
 
   <Navbar />
 
-  <main id="main-content">
+  <main id="main-content" data-pagefind-body>
 
     <!-- ─── Hero ──────────────────────────────────────────────────────────── -->
     <section
@@ -88,7 +88,7 @@ const featuredPubs = (await getCollection('publications'))
         </h1>
 
         <!-- Title -->
-        <p class="text-base sm:text-lg text-[#949494] mb-10 leading-relaxed" set:html={heroSubtitle.replace(/\n/g, '<br />')}></p>
+        <p class="text-base sm:text-lg text-[#6B6B6B] mb-10 leading-relaxed" set:html={heroSubtitle.replace(/\n/g, '<br />')}></p>
 
 
       </div>
@@ -108,7 +108,7 @@ const featuredPubs = (await getCollection('publications'))
       <!-- Heading -->
       <div class="max-w-6xl mx-auto px-6 pt-20 pb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-widest text-[#949494] mb-3 block">Research focus areas</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#6B6B6B] mb-3 block">Research focus areas</span>
           <h2 id="research-heading" class="font-display font-800 text-4xl sm:text-5xl text-[#000000] leading-tight">
             Investigating digital<br />behaviour.
           </h2>
@@ -164,7 +164,7 @@ const featuredPubs = (await getCollection('publications'))
       <!-- Heading row -->
       <div class="max-w-6xl mx-auto px-6 pt-20 pb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-widest text-[#949494] mb-3 block">Recent &amp; Featured Publications</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#6B6B6B] mb-3 block">Recent &amp; Featured Publications</span>
           <h2 id="pubs-heading" class="font-display font-800 text-4xl sm:text-5xl text-[#000000] leading-tight">
             Latest academic<br />publications.
           </h2>
@@ -212,7 +212,7 @@ const featuredPubs = (await getCollection('publications'))
       <section class="bg-[#F4F4F4] border-t border-[#F4F4F4]" aria-labelledby="blog-heading">
         <div class="max-w-6xl mx-auto px-6 pt-20 pb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-widest text-[#949494] mb-3 block">From the blog</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#6B6B6B] mb-3 block">From the blog</span>
             <h2 id="blog-heading" class="font-display font-800 text-4xl sm:text-5xl text-[#000000] leading-tight">
               Latest writing.
             </h2>
@@ -254,14 +254,14 @@ const featuredPubs = (await getCollection('publications'))
               <div class="flex flex-col gap-3 p-6 flex-1">
                 <time
                   datetime={post.data.date.toISOString()}
-                  class="text-xs font-semibold text-[#949494] tabular-nums"
+                  class="text-xs font-semibold text-[#6B6B6B] tabular-nums"
                 >
                   {formatDate(post.data.date)}
                 </time>
                 <h3 class="font-display font-700 text-base text-[#000000] leading-snug flex-1 group-hover:text-[#2F2F2F] transition-colors duration-200">
                   {post.data.title}
                 </h3>
-                <p class="text-sm text-[#949494] leading-relaxed line-clamp-2">
+                <p class="text-sm text-[#6B6B6B] leading-relaxed line-clamp-2">
                   {post.data.description}
                 </p>
                 {post.data.tags && post.data.tags.length > 0 && (
@@ -434,7 +434,7 @@ const featuredPubs = (await getCollection('publications'))
   }
 
   .group:hover .pub-index {
-    color: #949494;
+    color: #6B6B6B;
   }
 
   .pub-body {
@@ -477,7 +477,7 @@ const featuredPubs = (await getCollection('publications'))
   .pub-year {
     font-size: 0.75rem;
     font-weight: 600;
-    color: #949494;
+    color: #6B6B6B;
   }
 
   .pub-title {
@@ -496,7 +496,7 @@ const featuredPubs = (await getCollection('publications'))
   .pub-journal {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #949494;
+    color: #6B6B6B;
   }
 
   .pub-arrow {
@@ -579,7 +579,7 @@ const featuredPubs = (await getCollection('publications'))
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #949494;
+    color: #6B6B6B;
     background: #F4F4F4;
     border: 1px solid #F4F4F4;
   }
@@ -630,7 +630,7 @@ const featuredPubs = (await getCollection('publications'))
     }
 
     .research-card-label {
-      color: #949494;
+      color: #6B6B6B;
     }
 
     .research-card-title {
@@ -640,7 +640,7 @@ const featuredPubs = (await getCollection('publications'))
 
     .research-card-desc {
       display: block;
-      color: #949494;
+      color: #6B6B6B;
     }
 
     .research-card-cta {
@@ -683,21 +683,29 @@ const featuredPubs = (await getCollection('publications'))
 <script>
   import { animate, inView } from 'motion';
 
-  // Fade-up each research card when it enters the viewport
-  inView('.research-card', ({ target }) => {
-    animate(target, { opacity: [0, 1], y: [32, 0] }, { duration: 0.55, easing: [0.22, 1, 0.36, 1] });
-  }, { amount: 0.15 });
+  // motion v12: the inView callback receives the element itself, and the
+  // option is `ease` (not `easing`). Runs on every page load so the
+  // animations also register after client-side navigation.
+  const EASE = [0.22, 1, 0.36, 1] as const;
 
-  // Slide-in publication rows
-  inView('.pub-item', ({ target }) => {
-    animate(target, { opacity: [0, 1], x: [-24, 0] }, { duration: 0.45, easing: [0.22, 1, 0.36, 1] });
-  }, { amount: 0.3 });
+  function initHomeAnimations() {
+    // Fade-up each research card when it enters the viewport
+    inView('.research-card', (el) => {
+      animate(el, { opacity: [0, 1], y: [32, 0] }, { duration: 0.55, ease: EASE });
+    }, { amount: 0.15 });
 
-  // Fade-up blog cards with staggered delay
-  const cards = document.querySelectorAll('.blog-card');
-  cards.forEach((card, i) => {
-    inView(card, ({ target }) => {
-      animate(target, { opacity: [0, 1], y: [24, 0] }, { duration: 0.5, delay: i * 0.08, easing: [0.22, 1, 0.36, 1] });
-    }, { amount: 0.2 });
-  });
+    // Slide-in publication rows
+    inView('.pub-item', (el) => {
+      animate(el, { opacity: [0, 1], x: [-24, 0] }, { duration: 0.45, ease: EASE });
+    }, { amount: 0.3 });
+
+    // Fade-up blog cards with staggered delay
+    document.querySelectorAll('.blog-card').forEach((card, i) => {
+      inView(card, (el) => {
+        animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.5, delay: i * 0.08, ease: EASE });
+      }, { amount: 0.2 });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initHomeAnimations);
 </script>
