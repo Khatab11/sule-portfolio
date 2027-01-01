@@ -6,8 +6,8 @@ const year = new Date().getFullYear();
 const settings = (await getEntry('siteSettings', 'settings'))?.data;
 const tagline = settings?.footerTagline ?? 'Bursa Uludağ Üniversitesi · Eğitim Fakültesi';
 const footerText = settings?.footerText?.replace('{year}', String(year)) ??
-  `© ${year} ${settings?.name ?? 'Şule Betül Tosuntaş'}`;
-const siteName = settings?.name ?? 'Doç. Dr. Şule Betül Tosuntaş';
+  `© ${year} ${settings?.name ?? 'Şule Betül Tosuntaş Abdellah'}`;
+const siteName = settings?.name ?? 'Doç. Dr. Şule Betül Tosuntaş Abdellah';
 
 const navEntries = await getCollection('navLinks');
 const navItems = navEntries

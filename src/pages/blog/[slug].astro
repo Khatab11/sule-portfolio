@@ -29,7 +29,7 @@ const estimatedReadTime = readingTime(post.body ?? '');
 ---
 
 <Layout
-  title={`${post.data.title} — Şule Betül Tosuntaş`}
+  title={`${post.data.title.trim()} | Şule Betül Tosuntaş Abdellah`}
   description={post.data.description}
 >
   <a
@@ -91,7 +91,7 @@ const estimatedReadTime = readingTime(post.body ?? '');
                 {formatDate(post.data.date)}
               </time>
               <span aria-hidden="true">·</span>
-              <span>Şule Betül Tosuntaş</span>
+              <span>Şule Betül Tosuntaş Abdellah</span>
               <span aria-hidden="true">·</span>
               <span>{estimatedReadTime}</span>
             </div>
@@ -131,7 +131,7 @@ const estimatedReadTime = readingTime(post.body ?? '');
                 {formatDate(post.data.date)}
               </time>
               <span aria-hidden="true">·</span>
-              <span>Şule Betül Tosuntaş</span>
+              <span>Şule Betül Tosuntaş Abdellah</span>
               <span aria-hidden="true">·</span>
               <span>{estimatedReadTime}</span>
             </div>

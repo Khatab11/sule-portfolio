@@ -7,8 +7,8 @@ export async function GET(context: APIContext) {
   const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   return rss({
-    title: 'Şule Betül Tosuntaş — Blog',
-    description: 'Research insights on digital behaviour, social media, and educational technology by Doç. Dr. Şule Betül Tosuntaş.',
+    title: 'Şule Betül Tosuntaş Abdellah | Blog',
+    description: 'Research insights on digital behaviour, social media, and educational technology by Doç. Dr. Şule Betül Tosuntaş Abdellah.',
     site: context.site!,
     items: sorted.map((post) => ({
       title: post.data.title,

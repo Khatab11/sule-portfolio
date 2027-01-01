@@ -7,6 +7,17 @@ import { getCollection, getEntry } from 'astro:content';
 const settings = (await getEntry('siteSettings', 'settings'))?.data;
 const heroImage = settings?.publicationsHeroImage ?? '/images/publicationsHeroImage.webp';
 
+// Profile links come from the Academic profiles collection, so they are edited in one place
+const profileLinks = (await getCollection('academicProfiles'))
+  .map(p => ({ label: p.data.label.toLowerCase(), href: p.data.href }));
+const linkFor = (key: string, fallback: string) =>
+  profileLinks.find(p => p.label.includes(key))?.href ?? fallback;
+const avesisUrl = linkFor('avesis', 'https://avesis.uludag.edu.tr/sbtosuntas');
+const scholarUrl = linkFor('scholar', avesisUrl);
+const researchGateUrl = linkFor('researchgate', avesisUrl);
+const publicationCount = settings?.publicationCount ?? '';
+const publishesAs = settings?.publishesAs ?? '';
+
 // Research tracks from collection
 const tracks = (await getCollection('researchTracks'))
   .sort((a, b) => a.data.order - b.data.order)
@@ -33,6 +44,8 @@ const trackSections = tracks.map(t => ({
       year: String(p.data.year),
       note: p.data.note ?? null,
       desc: p.data.desc ?? null,
+      authors: p.data.authors ?? null,
+      link: p.data.doi ?? p.data.url ?? null,
     })),
 })).filter(t => t.articles.length > 0);
 
@@ -55,8 +68,13 @@ const yearGroups = yearBuckets.map(b => ({
       journal: p.data.journal,
       year: String(p.data.year),
       doi: p.data.doi ?? null,
+      url: p.data.url ?? null,
+      authors: p.data.authors ?? null,
+      detail: p.data.detail ?? null,
+      index: p.data.index ?? null,
+      pubType: p.data.pubType ?? 'article',
       note: p.data.note ?? null,
-      isBook: p.data.isBook ?? false,
+      isBook: (p.data.isBook ?? false) || (p.data.pubType ?? 'article') !== 'article',
     })),
 })).filter(g => g.pubs.length > 0);
 
@@ -69,8 +87,8 @@ const yearsSpan = (() => {
 ---
 
 <Layout
-  title="Publications — Doç. Dr. Şule Betül Tosuntaş"
-  description="Full publications database of Doç. Dr. Şule Betül Tosuntaş — peer-reviewed articles on digital behaviour, educational technology, and more."
+  title="Publications | Doç. Dr. Şule Betül Tosuntaş Abdellah"
+  description="Publications of Doç. Dr. Şule Betül Tosuntaş Abdellah (publishing as Ş. B. Tosuntaş): journal articles and book chapters on digital behaviour and educational technology."
 >
   <Navbar />
 
@@ -80,7 +98,7 @@ const yearsSpan = (() => {
       <div class="pub-hero-img-wrap">
         <img
           src={heroImage}
-          alt="Publications — Doç. Dr. Şule Betül Tosuntaş"
+          alt="Publications, Doç. Dr. Şule Betül Tosuntaş Abdellah"
           class="pub-hero-img"
         />
         <div class="pub-hero-dots" aria-hidden="true"></div>
@@ -96,9 +114,10 @@ const yearsSpan = (() => {
           </h1>
 
           <p class="pub-hero-desc">
-            Peer-reviewed articles, journal publications, and book chapters spanning
-            digital behaviours, instructional technology, and educational sciences.
-            <strong class="text-[#000000]">{totalPubs} works</strong> listed below.
+            Journal articles, books and book chapters on digital behaviour, instructional
+            technology and educational sciences.
+            <strong class="text-[#000000]">{totalPubs} works</strong> are listed below{publicationCount && `; the complete record of ${publicationCount} outputs, including conference papers, is on AVESİS`}.
+            {publishesAs && <span class="block mt-2">Published under the name <strong class="text-[#000000]">{publishesAs}</strong></span>}
           </p>
 
           <div class="pub-hero-stats">
@@ -119,10 +138,13 @@ const yearsSpan = (() => {
           </div>
 
           <div class="pub-hero-links">
-            <a href="https://avesis.uludag.edu.tr/sbtosuntas" target="_blank" rel="noopener noreferrer" class="pub-hero-link-primary">
+            <a href={avesisUrl} target="_blank" rel="noopener noreferrer" class="pub-hero-link-primary">
               AVESİS Portal ↗
             </a>
-            <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" class="pub-hero-link-ghost">
+            <a href={scholarUrl} target="_blank" rel="noopener noreferrer" class="pub-hero-link-ghost">
+              Google Scholar ↗
+            </a>
+            <a href={researchGateUrl} target="_blank" rel="noopener noreferrer" class="pub-hero-link-ghost">
               ResearchGate ↗
             </a>
           </div>
@@ -189,15 +211,16 @@ const yearsSpan = (() => {
           </div>
 
           <ol class="list-none p-0 px-6 mb-6 divide-y divide-[#F4F4F4] mt-4">
-            {articles.map(({ title: artTitle, journal, year, note, desc }) => (
+            {articles.map(({ title: artTitle, journal, year, note, desc, authors, link }) => (
               <li class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_220px_72px] items-start gap-x-8 gap-y-0.5 py-5 hover:bg-[#F4F4F4] px-3 -mx-3">
                 <div class="flex flex-col gap-1.5 min-w-0">
                   <div class="flex items-center gap-3 min-w-0">
                     <h3 class="leading-snug text-sm sm:text-base font-600 text-[#000000] truncate-multiline">
-                      {artTitle}
+                      {link ? <a href={link} target="_blank" rel="noopener noreferrer" class="hover:underline">{artTitle}</a> : artTitle}
                     </h3>
                     {note && <span class="hidden sm:inline shrink-0 px-2 py-0.5 bg-[#F4F4F4] text-[#6B6B6B] text-[10px]">{note}</span>}
                   </div>
+                  {authors && <p class="text-xs text-[#2F2F2F] leading-relaxed max-w-2xl">{authors}</p>}
                   {desc && <p class="text-xs text-[#6B6B6B] leading-relaxed max-w-2xl">{desc}</p>}
                 </div>
                 <span class="hidden sm:block text-sm text-[#6B6B6B] truncate pt-0.5">{journal}</span>
@@ -218,7 +241,7 @@ const yearsSpan = (() => {
         <h2 class="font-display font-700 text-2xl text-[#000000] mb-2">Complete Publications List</h2>
         <p class="text-sm text-[#6B6B6B]">
           All <strong class="text-[#2F2F2F]">{totalPubs} publications</strong> organised by year.
-          Articles with a <span class="inline-flex items-center gap-1 text-[#000000] font-medium">🔗 DOI link</span> are freely accessible.
+          The DOI button opens the publisher's page for that work.
         </p>
       </div>
 
@@ -233,23 +256,29 @@ const yearsSpan = (() => {
             </div>
 
             <ol class="list-none p-0 divide-y divide-[#F4F4F4]">
-              {pubs.map(({ title, journal, year, doi, note, isBook }) => (
+              {pubs.map(({ title, journal, year, doi, url, authors, detail, index, pubType, note, isBook }) => (
                 <li class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_72px] items-center gap-x-6 gap-y-0.5 py-4 hover:bg-[#F4F4F4] px-3 -mx-3">
 
-                  <div class="flex flex-wrap items-start sm:items-center gap-x-3 gap-y-1 min-w-0">
-                    <span class={`text-sm leading-snug ${isBook ? 'italic text-[#2F2F2F]' : 'text-[#000000]'} font-500`}>
-                      {title}
-                    </span>
-                    {isBook && (
-                      <span class="shrink-0 px-2 py-0.5 bg-[#F4F4F4] text-[#000000] text-[10px] font-semibold uppercase tracking-wide">Book</span>
-                    )}
-                    {note && (
-                      <span class="hidden sm:inline shrink-0 text-[10px] text-[#6B6B6B]">{note}</span>
-                    )}
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-start sm:items-center gap-x-3 gap-y-1 min-w-0">
+                      <span class={`text-sm leading-snug ${isBook ? 'italic text-[#2F2F2F]' : 'text-[#000000]'} font-500`}>
+                        {title}
+                      </span>
+                      {isBook && (
+                        <span class="shrink-0 px-2 py-0.5 bg-[#F4F4F4] text-[#000000] text-[10px] font-semibold uppercase tracking-wide">{pubType === 'chapter' ? 'Book chapter' : 'Book'}</span>
+                      )}
+                      {index && (
+                        <span class="shrink-0 px-2 py-0.5 border border-[#949494] text-[#2F2F2F] text-[10px] font-semibold tracking-wide">{index}</span>
+                      )}
+                      {note && (
+                        <span class="hidden sm:inline shrink-0 text-[10px] text-[#6B6B6B]">{note}</span>
+                      )}
+                    </div>
+                    {authors && <p class="text-xs text-[#6B6B6B] mt-1 leading-relaxed">{authors}</p>}
                   </div>
 
                   <div class="hidden sm:flex items-center gap-4">
-                    <span class="text-xs text-[#6B6B6B] italic max-w-[260px] truncate">{journal}</span>
+                    <span class="text-xs text-[#6B6B6B] italic max-w-[260px] truncate" title={detail ? `${journal}, ${detail}` : journal}>{journal}</span>
                     {doi ? (
                       <a
                         href={doi}
@@ -263,17 +292,17 @@ const yearsSpan = (() => {
                         </svg>
                         DOI
                       </a>
-                    ) : (
+                    ) : url ? (
                       <a
-                        href="https://www.researchgate.net"
+                        href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#F4F4F4] text-[#6B6B6B] text-[11px] font-medium hover:bg-[#F4F4F4] hover:text-[#2F2F2F] transition-colors duration-150"
-                        aria-label="Find on ResearchGate"
+                        class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#F4F4F4] text-[#000000] text-[11px] font-semibold hover:bg-[#949494] transition-colors duration-150"
+                        aria-label="Open the publication page"
                       >
-                        RG
+                        Link
                       </a>
-                    )}
+                    ) : null}
                   </div>
 
                   <span class="text-sm tabular-nums text-right text-[#6B6B6B] shrink-0">{year}</span>
@@ -303,13 +332,13 @@ const yearsSpan = (() => {
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#000000] text-white text-sm font-semibold hover:bg-[#2F2F2F] transition-colors duration-200 min-h-[44px]">
+          <a href={scholarUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#000000] text-white text-sm font-semibold hover:bg-[#2F2F2F] transition-colors duration-200 min-h-[44px]">
             Google Scholar
           </a>
-          <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 border border-[#F4F4F4] bg-white text-[#2F2F2F] text-sm font-semibold hover:border-[#000000] hover:text-[#000000] transition-colors duration-200 min-h-[44px]">
+          <a href={researchGateUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 border border-[#F4F4F4] bg-white text-[#2F2F2F] text-sm font-semibold hover:border-[#000000] hover:text-[#000000] transition-colors duration-200 min-h-[44px]">
             ResearchGate
           </a>
-          <a href="https://avesis.uludag.edu.tr/sbtosuntas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 border border-[#F4F4F4] bg-white text-[#2F2F2F] text-sm font-semibold hover:border-[#000000] hover:text-[#000000] transition-colors duration-200 min-h-[44px]">
+          <a href={avesisUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 border border-[#F4F4F4] bg-white text-[#2F2F2F] text-sm font-semibold hover:border-[#000000] hover:text-[#000000] transition-colors duration-200 min-h-[44px]">
             AVESİS
           </a>
         </div>

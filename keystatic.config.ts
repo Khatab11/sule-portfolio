@@ -14,7 +14,7 @@ export default config({
     brand: { name: 'Şule B. T. Portfolio' },
     navigation: {
       Content: ['blog', 'publications', 'researchTracks'],
-      CV: ['education', 'appointments', 'adminRoles', 'awards', 'teaching'],
+      CV: ['education', 'appointments', 'projects', 'adminRoles', 'service', 'awards', 'teaching'],
       Site: ['academicProfiles', 'navLinks', 'siteSettings'],
       Submissions: ['submissions'],
     },
@@ -60,6 +60,8 @@ export default config({
         hIndex: fields.text({ label: 'H-index (for CV hero)' }),
         citations: fields.text({ label: 'Citations count' }),
         publicationCount: fields.text({ label: 'Publications count (e.g. "90+")' }),
+        publishesAs: fields.text({ label: 'Publishing name (e.g. "Tosuntaş, Ş. B.")' }),
+        metricsNote: fields.text({ label: 'Metrics source and date' }),
         footerText: fields.text({ label: 'Footer copyright text', multiline: true }),
         footerTagline: fields.text({ label: 'Footer tagline (e.g. department)' }),
       },
@@ -103,7 +105,20 @@ export default config({
         doi: fields.text({ label: 'DOI URL' }),
         note: fields.text({ label: 'Note (co-authors, etc.)' }),
         desc: fields.text({ label: 'Description', multiline: true }),
-        isBook: fields.checkbox({ label: 'Is book', defaultValue: false }),
+        isBook: fields.checkbox({ label: 'Is book or book chapter', defaultValue: false }),
+        authors: fields.text({ label: 'Authors (APA style)' }),
+        detail: fields.text({ label: 'Volume, issue, pages' }),
+        url: fields.text({ label: 'Link, if there is no DOI' }),
+        index: fields.text({ label: 'Index label (SSCI, ESCI, TR Dizin, Scopus)' }),
+        pubType: fields.select({
+          label: 'Publication type',
+          options: [
+            { label: 'Journal article', value: 'article' },
+            { label: 'Book chapter', value: 'chapter' },
+            { label: 'Book', value: 'book' },
+          ],
+          defaultValue: 'article',
+        }),
         trackId: fields.select({
           label: 'Research track',
           options: [
@@ -118,7 +133,6 @@ export default config({
         featured: fields.checkbox({ label: 'Featured on homepage', defaultValue: false }),
         order: fields.integer({ label: 'Display order', defaultValue: 0 }),
         ref: fields.text({ label: 'CV citation reference (authors, year)' }),
-        detail: fields.text({ label: 'CV citation detail (volume, pages)' }),
         cvSection: fields.select({
           label: 'CV Selected Publications section',
           options: [
@@ -214,6 +228,12 @@ export default config({
         title: fields.slug({ name: { label: 'Title' } }),
         issuer: fields.text({ label: 'Issuer' }),
         year: fields.text({ label: 'Year' }),
+        desc: fields.text({ label: 'Description', multiline: true }),
+        image: fields.image({
+          label: 'Photo',
+          directory: 'public/images',
+          publicPath: '/images/',
+        }),
         type: fields.select({
           label: 'Type',
           options: [
@@ -223,6 +243,37 @@ export default config({
           ],
           defaultValue: 'university',
         }),
+        order: fields.integer({ label: 'Order', defaultValue: 0 }),
+      },
+    }),
+
+    projects: collection({
+      label: 'Research projects',
+      slugField: 'title',
+      path: 'src/content/projects/*',
+      format: { data: 'yaml' },
+      columns: ['role', 'period'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title (original language)' } }),
+        titleEn: fields.text({ label: 'Title in English' }),
+        funder: fields.text({ label: 'Funder / programme' }),
+        role: fields.text({ label: 'Role (Principal Investigator, Researcher)' }),
+        period: fields.text({ label: 'Period' }),
+        order: fields.integer({ label: 'Order', defaultValue: 0 }),
+      },
+    }),
+
+    service: collection({
+      label: 'Editorial and reviewing',
+      slugField: 'role',
+      path: 'src/content/service/*',
+      format: { data: 'yaml' },
+      columns: ['venue', 'period'],
+      schema: {
+        role: fields.slug({ name: { label: 'Role' } }),
+        venue: fields.text({ label: 'Journal / organisation', multiline: true }),
+        period: fields.text({ label: 'Period' }),
+        desc: fields.text({ label: 'Note' }),
         order: fields.integer({ label: 'Order', defaultValue: 0 }),
       },
     }),

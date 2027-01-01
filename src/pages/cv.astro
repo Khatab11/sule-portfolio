@@ -6,14 +6,16 @@ import { getCollection, getEntry } from 'astro:content';
 
 const settings = (await getEntry('siteSettings', 'settings'))?.data;
 const cvHeroImage = settings?.cvHeroImage ?? '/images/cvHeroImage.webp';
-const siteName = settings?.name ?? 'Doç. Dr. Şule Betül Tosuntaş';
+const siteName = settings?.name ?? 'Doç. Dr. Şule Betül Tosuntaş Abdellah';
 const siteTitle = settings?.title ?? 'Associate Professor · Department of Educational Sciences · Bursa Uludağ Üniversitesi';
 const email = settings?.email ?? 'sbtosuntas@uludag.edu.tr';
 const phone = settings?.phone ?? '+90 224 275 5031';
 const address = settings?.address ?? 'Eğitim Fakültesi B Blok, Eğitim Bilimleri Bölümü, Office 110. Görükle Kampüsü Nilüfer / BURSA, Turkey';
 const hIndex = settings?.hIndex ?? '22';
 const citations = settings?.citations ?? '4184';
-const publicationCount = settings?.publicationCount ?? '90+';
+const publicationCount = settings?.publicationCount ?? '';
+const publishesAs = settings?.publishesAs ?? '';
+const metricsNote = settings?.metricsNote ?? '';
 
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
 
@@ -75,11 +77,33 @@ const mapCvPub = (p: typeof allPubsForCv[number]) => ({
 const pubsDigital = allPubsForCv.filter(p => p.data.cvSection === 'digital').map(mapCvPub);
 const pubsEdTech = allPubsForCv.filter(p => p.data.cvSection === 'edtech').map(mapCvPub);
 const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCvPub);
+
+const profiles = (await getCollection('academicProfiles')).sort(byOrder)
+  .map(p => ({ label: p.data.label, href: p.data.href }));
+const profileHref = (key: string, fallback: string) =>
+  profiles.find(p => p.label.toLowerCase().includes(key))?.href ?? fallback;
+const avesisUrl = profileHref('avesis', 'https://avesis.uludag.edu.tr/sbtosuntas');
+const scholarUrl = profileHref('scholar', avesisUrl);
+
+const projects = (await getCollection('projects')).sort(byOrder).map(p => ({
+  title: p.data.title,
+  titleEn: p.data.titleEn ?? '',
+  funder: p.data.funder ?? '',
+  role: p.data.role ?? '',
+  period: p.data.period ?? '',
+}));
+
+const service = (await getCollection('service')).sort(byOrder).map(s => ({
+  role: s.data.role,
+  venue: s.data.venue ?? '',
+  period: s.data.period ?? '',
+  desc: s.data.desc ?? '',
+}));
 ---
 
 <Layout
-  title="CV — Doç. Dr. Şule Betül Tosuntaş"
-  description="Full curriculum vitae of Doç. Dr. Şule Betül Tosuntaş — appointments, education, awards, teaching, and publications."
+  title="CV | Doç. Dr. Şule Betül Tosuntaş Abdellah"
+  description="Full curriculum vitae of Doç. Dr. Şule Betül Tosuntaş Abdellah: appointments, education, projects, awards, teaching, and publications."
 >
   <Navbar />
 
@@ -119,13 +143,18 @@ const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCv
             <p class="text-white/60 text-sm sm:text-base">
               {siteTitle}
             </p>
+            {publishesAs && (
+              <p class="text-white/60 text-xs sm:text-sm mt-2">
+                Publishes as <span class="text-white font-semibold">{publishesAs}</span>
+              </p>
+            )}
           </div>
 
           <!-- Stats -->
           <div class="flex items-center gap-8 shrink-0">
             {[
-              { value: hIndex,           label: 'H-index' },
-              { value: citations,        label: 'Citations' },
+              { value: hIndex,           label: 'h-index (Scholar)' },
+              { value: citations,        label: 'Citations (Scholar)' },
               { value: publicationCount, label: 'Publications' },
             ].map(({ value, label }) => (
               <div class="text-center">
@@ -147,7 +176,9 @@ const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCv
             ['contact',      'Contact'],
             ['education',    'Education'],
             ['appointments', 'Appointments'],
+            ['projects',     'Projects'],
             ['admin',        'Admin Roles'],
+            ['service',      'Editorial'],
             ['awards',       'Awards'],
             ['teaching',     'Teaching'],
             ['publications', 'Publications'],
@@ -202,12 +233,7 @@ const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCv
         <div class="mt-4 bg-white border border-[#F4F4F4] p-5">
           <p class="text-[10px] font-semibold uppercase tracking-widest text-[#6B6B6B] mb-4">Academic Profiles</p>
           <div class="flex flex-wrap gap-3">
-            {[
-              { label: 'AVESİS Profile',  href: 'https://avesis.uludag.edu.tr/sbtosuntas' },
-              { label: 'Google Scholar · H-index 22 · 4184 citations', href: 'https://scholar.google.com' },
-              { label: 'ResearchGate',   href: 'https://www.researchgate.net' },
-              { label: 'ORCID 0000-0002-0731-6505', href: 'https://orcid.org/0000-0002-0731-6505' },
-            ].map(({ label, href }) => (
+            {profiles.map(({ label, href }) => (
               <a
                 href={href}
                 target="_blank"
@@ -221,6 +247,7 @@ const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCv
               </a>
             ))}
           </div>
+          {metricsNote && <p class="text-[11px] text-[#6B6B6B] mt-4">{metricsNote}</p>}
         </div>
       </section>
 
@@ -317,6 +344,35 @@ const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCv
         </div>
       </section>
 
+      <!-- ─── Research Projects ─────────────────────────────────────────────── -->
+      <section id="projects" class="scroll-mt-32" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 13h12" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M4 13V8M8 13V3M12 13V6" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Research Projects
+        </h2>
+
+        <div class="space-y-3">
+          {projects.map(({ title, titleEn, funder, role, period }) => (
+            <div class="flex flex-col sm:flex-row sm:items-start gap-4 p-4 border border-[#F4F4F4] bg-white">
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 bg-[#F4F4F4] text-[#000000] text-[10px] font-semibold uppercase tracking-widest">{role}</span>
+                  <span class="text-xs text-[#6B6B6B]">{funder}</span>
+                </div>
+                <h3 class="font-display font-600 text-[#000000] text-sm leading-snug">{titleEn || title}</h3>
+                {titleEn && <p class="text-xs text-[#6B6B6B] mt-1 italic" lang="tr">{title}</p>}
+              </div>
+              <span class="shrink-0 text-xs font-medium text-[#6B6B6B] tabular-nums">{period}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <!-- ─── Administrative Roles ──────────────────────────────────────────── -->
       <section id="admin" class="scroll-mt-32" aria-labelledby="admin-heading">
         <h2 id="admin-heading" class="cv-section-heading">
@@ -347,6 +403,31 @@ const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCv
               <div class="flex-1">
                 <h3 class="font-display font-600 text-[#000000] text-sm">{role}</h3>
                 <p class="text-xs text-[#6B6B6B] mt-0.5">{institution}</p>
+              </div>
+              <span class="shrink-0 text-xs font-medium text-[#6B6B6B] tabular-nums">{period}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── Editorial & Reviewing ─────────────────────────────────────────── -->
+      <section id="service" class="scroll-mt-32" aria-labelledby="service-heading">
+        <h2 id="service-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 13l1-3 7-7 2 2-7 7-3 1Z" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Editorial &amp; Reviewing
+        </h2>
+
+        <div class="space-y-3">
+          {service.map(({ role, venue, period, desc }) => (
+            <div class="flex flex-col sm:flex-row sm:items-start gap-4 p-4 border border-[#F4F4F4] bg-white">
+              <div class="flex-1">
+                <h3 class="font-display font-600 text-[#000000] text-sm">{role}</h3>
+                <p class="text-xs text-[#6B6B6B] mt-0.5 leading-relaxed">{venue}</p>
+                {desc && <p class="text-xs text-[#6B6B6B] mt-1">{desc}</p>}
               </div>
               <span class="shrink-0 text-xs font-medium text-[#6B6B6B] tabular-nums">{period}</span>
             </div>
@@ -454,16 +535,16 @@ const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCv
 
           <!-- Theses supervised -->
           <div class="bg-white border border-[#F4F4F4] p-6">
-            <h3 class="font-display font-600 text-[#000000] text-sm mb-4">Theses Supervised</h3>
+            <h3 class="font-display font-600 text-[#000000] text-sm mb-4">Thesis Supervision</h3>
             <div class="text-sm text-[#2F2F2F] leading-relaxed">
               <span class="inline-block px-2 py-0.5 bg-[#F4F4F4] text-[#000000] text-[10px] font-semibold uppercase tracking-widest mb-2">
-                Master's Thesis
+                Master's Thesis · Co-supervisor
               </span>
               <p class="italic text-[#6B6B6B] leading-relaxed">
                 "Do We Trust AI As It Is? Extending The UTAUT Model to Explore the Acceptance of
                 AI-Based Recruitment Tools from the User's Perspective"
               </p>
-              <p class="text-xs text-[#6B6B6B] mt-2">A. Aktaş · 2024</p>
+              <p class="text-xs text-[#6B6B6B] mt-2">A. Aktaş · 2024 · Rhine-Waal University of Applied Sciences</p>
             </div>
           </div>
         </div>
@@ -532,10 +613,10 @@ const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCv
         )}
 
         <p class="mt-8 text-sm text-[#6B6B6B] text-center">
-          For a complete list of {publicationCount} publications and current research updates, visit
-          <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="text-[#000000] font-medium hover:underline">Google Scholar</a>
+          For the complete record{publicationCount && ` of ${publicationCount} outputs`}, including conference papers, see
+          <a href={avesisUrl} target="_blank" rel="noopener noreferrer" class="text-[#000000] font-medium hover:underline">AVESİS</a>
           or
-          <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" class="text-[#000000] font-medium hover:underline">ResearchGate</a>.
+          <a href={scholarUrl} target="_blank" rel="noopener noreferrer" class="text-[#000000] font-medium hover:underline">Google Scholar</a>.
         </p>
       </section>
 

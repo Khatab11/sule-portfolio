@@ -6,7 +6,7 @@ import { getCollection, getEntry } from 'astro:content';
 
 const settings = (await getEntry('siteSettings', 'settings'))?.data;
 const contactHeroImage = settings?.contactHeroImage ?? '/images/contactHeroImage.webp';
-const siteName = settings?.name ?? 'Şule Betül Tosuntaş';
+const siteName = settings?.name ?? 'Şule Betül Tosuntaş Abdellah';
 const email = settings?.email ?? 'sbtosuntas@uludag.edu.tr';
 const phone = settings?.phone ?? '+90 224 275 5031';
 const address = settings?.address ?? 'Bursa Uludağ Üniversitesi, Eğitim Fakültesi B Blok, Eğitim Bilimleri Bölümü, Office 110, Görükle Kampüsü Nilüfer / BURSA, Turkey';
@@ -38,8 +38,8 @@ const profiles = (await getCollection('academicProfiles'))
 ---
 
 <Layout
-  title="Contact — Doç. Dr. Şule Betül Tosuntaş"
-  description="Contact details and academic profiles for Doç. Dr. Şule Betül Tosuntaş at Bursa Uludağ Üniversitesi."
+  title="Contact | Doç. Dr. Şule Betül Tosuntaş Abdellah"
+  description="Contact details and academic profiles for Doç. Dr. Şule Betül Tosuntaş Abdellah at Bursa Uludağ Üniversitesi."
 >
   <Navbar />
 
