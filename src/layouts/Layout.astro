@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { getCollection, getEntry } from 'astro:content';
+import { langFromUrl, useT, basePath, localePath } from '../i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -9,11 +10,16 @@ interface Props {
   image?: string;
 }
 
-const {
-  title,
-  description = 'Doç. Dr. Şule Betül Tosuntaş Abdellah: academic portfolio, publications, and research at Bursa Uludağ Üniversitesi.',
-  image = '/images/og-default.jpg',
-} = Astro.props;
+const lang = langFromUrl(Astro.url);
+const t = useT(lang);
+
+const { title, image = '/images/og-default.jpg' } = Astro.props;
+const description = Astro.props.description ?? t('layout.desc');
+
+// The same page in each language, for search engines (hreflang)
+const pagePath = basePath(Astro.url.pathname);
+const enURL = new URL(localePath('en', pagePath), Astro.site);
+const trURL = new URL(localePath('tr', pagePath), Astro.site);
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
@@ -40,15 +46,19 @@ const personLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" hreflang="tr" href={trURL} />
+    <link rel="alternate" hreflang="x-default" href={enURL} />
 
     <!-- Open Graph / Social sharing -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_GB'} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -63,7 +73,7 @@ const personLd = {
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
 
     <!-- RSS feed discovery -->
-    <link rel="alternate" type="application/rss+xml" title="Şule Betül Tosuntaş Abdellah | Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={t('layout.rss')} href="/rss.xml" />
 
     <!-- Google Fonts: Quicksand -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

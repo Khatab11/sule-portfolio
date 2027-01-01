@@ -1,12 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
+import { langFromUrl, useT, localePath, basePath, loc } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const t = useT(lang);
+const otherLang = lang === 'tr' ? 'en' : 'tr';
+const switchHref = localePath(otherLang, basePath(Astro.url.pathname));
 
 const navEntries = await getCollection('navLinks');
 const links = navEntries
-  .map((e) => ({ label: e.data.label, href: e.data.href, order: e.data.order }))
+  .map((e) => ({ label: loc(e.data, 'label', lang), href: e.data.href, order: e.data.order }))
   .sort((a, b) => a.order - b.order);
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const currentPath = basePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 function isActive(href: string) {
   if (href === '/') return currentPath === '/';
   return currentPath.startsWith(href);
@@ -14,9 +20,9 @@ function isActive(href: string) {
 ---
 
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#F4F4F4]" role="banner">
-  <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+  <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label={t('nav.main')}>
 
-    <a href="/" aria-label="Home" class="shrink-0 flex items-center">
+    <a href={localePath(lang, '/')} aria-label={t('nav.home')} class="shrink-0 flex items-center">
       <img
         src="/images/logo.svg"
         alt="Doç. Dr. Şule Betül Tosuntaş Abdellah"
@@ -27,11 +33,11 @@ function isActive(href: string) {
     </a>
 
     <!-- Desktop -->
-    <ul class="hidden md:flex items-center gap-1 list-none m-0 p-0">
+    <ul class="hidden lg:flex items-center gap-1 list-none m-0 p-0">
       {links.map(({ label, href }) => (
         <li>
           <a
-            href={href}
+            href={localePath(lang, href)}
             aria-current={isActive(href) ? 'page' : undefined}
             class={`px-4 py-2 text-sm font-medium transition-colors duration-200 ${
               isActive(href)
@@ -43,11 +49,22 @@ function isActive(href: string) {
           </a>
         </li>
       ))}
+      <li>
+        <a
+          href={switchHref}
+          hreflang={otherLang}
+          lang={otherLang}
+          aria-label={t('lang.otherAria')}
+          class="ml-2 px-3 py-2 text-sm font-semibold text-[#000000] border border-[#949494] hover:bg-[#F4F4F4] transition-colors duration-200"
+        >
+          {t('lang.other')}
+        </a>
+      </li>
     </ul>
 
     <button
-      class="md:hidden flex items-center justify-center w-11 h-11 text-[#6B6B6B] hover:bg-[#F4F4F4] transition-colors duration-200"
-      aria-label="Open navigation menu"
+      class="lg:hidden flex items-center justify-center w-11 h-11 text-[#6B6B6B] hover:bg-[#F4F4F4] transition-colors duration-200"
+      aria-label={t('nav.openMenu')}
       aria-expanded="false"
       id="mobile-menu-btn"
     >
@@ -57,12 +74,12 @@ function isActive(href: string) {
     </button>
   </nav>
 
-  <div id="mobile-menu" class="md:hidden hidden border-t border-[#F4F4F4] bg-white px-6 pb-6 pt-4">
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-[#F4F4F4] bg-white px-6 pb-6 pt-4">
     <ul class="flex flex-col gap-1 list-none m-0 p-0">
       {links.map(({ label, href }) => (
         <li>
           <a
-            href={href}
+            href={localePath(lang, href)}
             aria-current={isActive(href) ? 'page' : undefined}
             class={`block px-4 py-3 text-sm font-medium transition-colors duration-200 ${
               isActive(href)
@@ -74,6 +91,16 @@ function isActive(href: string) {
           </a>
         </li>
       ))}
+      <li>
+        <a
+          href={switchHref}
+          hreflang={otherLang}
+          lang={otherLang}
+          class="block px-4 py-3 text-sm font-semibold text-[#000000] border-t border-[#F4F4F4] mt-2 hover:bg-[#F4F4F4] transition-colors duration-200"
+        >
+          {t('lang.other')}
+        </a>
+      </li>
     </ul>
   </div>
 </header>

@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { langFromUrl, useT, loc, localePath } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const t = useT(lang);
+
+const settings = (await getEntry('siteSettings', 'settings'))?.data;
+const email = settings?.email ?? 'sbtosuntas@uludag.edu.tr';
+
+// The items of the scales are deliberately not published here: each card gives
+// the source article and a way to request the scale and permission to use it.
+const scales = (await getCollection('scales'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => {
+    const name = loc(s.data, 'name', lang) as string;
+    return {
+      name,
+      desc: (loc(s.data, 'desc', lang) ?? '') as string,
+      citation: s.data.citation ?? '',
+      doi: s.data.doi ?? '',
+      mailto: `mailto:${email}?subject=${encodeURIComponent(t('scales.mailSubject', { name }))}`,
+    };
+  });
+---
+
+<Layout title={t('scales.title')} description={t('scales.desc')}>
+  <Navbar />
+
+  <main id="main-content" data-pagefind-body>
+    <div class="bg-[#F4F4F4] border-b border-[#F4F4F4]">
+      <div class="max-w-4xl mx-auto px-6 py-14">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#000000] mb-3 block">
+          {t('scales.kicker')}
+        </span>
+        <h1 class="font-display font-700 text-3xl sm:text-4xl text-[#000000] mb-3">
+          {t('scales.h1')}
+        </h1>
+        <p class="text-[#6B6B6B] text-sm max-w-2xl leading-relaxed">
+          {t('scales.lead')}
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 py-14">
+      <ul class="space-y-6">
+        {scales.map(({ name, desc, citation, doi, mailto }) => (
+          <li class="border border-[#F4F4F4] bg-[#FFFFFF] p-6 sm:p-8">
+            <h2 class="font-display font-700 text-xl text-[#000000] mb-2">{name}</h2>
+            {desc && <p class="text-sm text-[#000000] leading-relaxed mb-5">{desc}</p>}
+
+            {citation && (
+              <div class="border-l-2 border-[#000000] pl-4 mb-6">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#6B6B6B] mb-1">
+                  {t('scales.source')}
+                </p>
+                <p class="text-sm text-[#6B6B6B] leading-relaxed" lang="en">{citation}</p>
+              </div>
+            )}
+
+            <div class="flex flex-wrap gap-3">
+              <a
+                href={mailto}
+                class="inline-flex items-center px-4 py-2 text-sm font-semibold bg-[#000000] text-[#FFFFFF] hover:bg-[#6B6B6B] transition-colors duration-200"
+              >
+                {t('scales.request')}
+              </a>
+              {doi && (
+                <a
+                  href={doi}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center px-4 py-2 text-sm font-semibold text-[#000000] border border-[#949494] hover:bg-[#F4F4F4] transition-colors duration-200"
+                >
+                  DOI ↗
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p class="text-sm text-[#6B6B6B] mt-10">
+        {t('scales.citeNote')}
+        <a href={localePath(lang, '/contact')} class="underline text-[#000000]">{t('nav.contactLink')}</a>
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

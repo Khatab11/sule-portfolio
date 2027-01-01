@@ -1,17 +1,21 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+import { langFromUrl, useT, localePath, loc } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const t = useT(lang);
 
 const year = new Date().getFullYear();
 
 const settings = (await getEntry('siteSettings', 'settings'))?.data;
-const tagline = settings?.footerTagline ?? 'Bursa Uludağ Üniversitesi · Eğitim Fakültesi';
-const footerText = settings?.footerText?.replace('{year}', String(year)) ??
+const tagline = (settings && loc(settings, 'footerTagline', lang)) ?? 'Bursa Uludağ Üniversitesi · Eğitim Fakültesi';
+const footerText = (settings && loc(settings, 'footerText', lang))?.replace('{year}', String(year)) ??
   `© ${year} ${settings?.name ?? 'Şule Betül Tosuntaş Abdellah'}`;
 const siteName = settings?.name ?? 'Doç. Dr. Şule Betül Tosuntaş Abdellah';
 
 const navEntries = await getCollection('navLinks');
 const navItems = navEntries
-  .map((e) => ({ label: e.data.label, href: e.data.href, order: e.data.order }))
+  .map((e) => ({ label: loc(e.data, 'label', lang), href: localePath(lang, e.data.href), order: e.data.order }))
   .sort((a, b) => a.order - b.order);
 ---
 
@@ -20,7 +24,7 @@ const navItems = navEntries
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
 
       <div>
-        <a href="/" aria-label="Home" class="inline-flex items-center mb-1">
+        <a href={localePath(lang, '/')} aria-label={t('nav.home')} class="inline-flex items-center mb-1">
           <img
             src="/images/logo-light.svg"
             alt={siteName}
@@ -32,7 +36,7 @@ const navItems = navEntries
         <p class="text-xs">{tagline}</p>
       </div>
 
-      <nav aria-label="Footer navigation">
+      <nav aria-label={t('nav.footer')}>
         <ul class="flex flex-wrap justify-center gap-6 list-none p-0 m-0">
           {navItems.map(({ label, href }) => (
             <li>

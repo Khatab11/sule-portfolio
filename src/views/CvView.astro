@@ -1,0 +1,704 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { langFromUrl, useT, loc } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const t = useT(lang);
+
+const settings = (await getEntry('siteSettings', 'settings'))?.data;
+const cvHeroImage = settings?.cvHeroImage ?? '/images/cvHeroImage.webp';
+const siteName = settings?.name ?? 'Doç. Dr. Şule Betül Tosuntaş Abdellah';
+const siteTitle = (settings && loc(settings, 'title', lang)) ?? 'Associate Professor · Department of Educational Sciences · Bursa Uludağ Üniversitesi';
+const email = settings?.email ?? 'sbtosuntas@uludag.edu.tr';
+const phone = settings?.phone ?? '+90 224 275 5031';
+const address = settings?.address ?? 'Eğitim Fakültesi B Blok, Eğitim Bilimleri Bölümü, Office 110. Görükle Kampüsü Nilüfer / BURSA, Turkey';
+const hIndex = settings?.hIndex ?? '22';
+const citations = settings?.citations ?? '4184';
+const publicationCount = settings?.publicationCount ?? '';
+const publishesAs = settings?.publishesAs ?? '';
+const metricsNote = (settings && loc(settings, 'metricsNote', lang)) ?? '';
+
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+
+const education = (await getCollection('education')).sort(byOrder).map(e => ({
+  degree: loc(e.data, 'degree', lang),
+  institution: loc(e.data, 'institution', lang) ?? '',
+  department: loc(e.data, 'department', lang) ?? null,
+  period: loc(e.data, 'period', lang) ?? '',
+  thesis: loc(e.data, 'thesis', lang) ?? null,
+  logo: e.data.logo ?? '',
+  initials: e.data.initials ?? '',
+}));
+
+const appointments = (await getCollection('appointments')).sort(byOrder).map(a => ({
+  role: loc(a.data, 'role', lang),
+  institution: loc(a.data, 'institution', lang) ?? '',
+  period: loc(a.data, 'period', lang) ?? '',
+  current: a.data.current,
+  logo: a.data.logo ?? '',
+  initials: a.data.initials ?? '',
+}));
+
+const adminRoles = (await getCollection('adminRoles')).sort(byOrder).map(r => ({
+  role: loc(r.data, 'role', lang),
+  institution: loc(r.data, 'institution', lang) ?? '',
+  period: loc(r.data, 'period', lang) ?? '',
+  logo: '/images/logo-buu.webp',
+  initials: 'BUÜ',
+}));
+
+const awardsAll = (await getCollection('awards')).sort(byOrder);
+const universityAwards = awardsAll
+  .filter(a => a.data.type === 'university')
+  .map(a => ({ title: loc(a.data, 'title', lang), issuer: loc(a.data, 'issuer', lang) ?? '', year: a.data.year ?? '', desc: loc(a.data, 'desc', lang) ?? '', image: a.data.image ?? '' }));
+// One ceremony photo for the group, taken from whichever award has one
+const awardPhoto = universityAwards.find(a => a.image)?.image ?? '';
+const tubitakAwards = awardsAll
+  .filter(a => a.data.type === 'tubitak')
+  .map(a => ({ year: loc(a.data, 'year', lang) ?? '', topic: loc(a.data, 'title', lang) }));
+const tubitakFellowships = awardsAll
+  .filter(a => a.data.type === 'fellowship')
+  .map(a => ({ period: a.data.year ?? '', program: loc(a.data, 'title', lang) }));
+
+const teachingAll = (await getCollection('teaching')).sort(byOrder);
+const courses = teachingAll
+  .filter(t => t.data.category === 'designed')
+  .map(c => ({ level: loc(c.data, 'level', lang) ?? (lang === 'tr' ? 'Lisans' : 'Undergraduate'), name: loc(c.data, 'title', lang) }));
+const taught = teachingAll
+  .filter(t => t.data.category === 'taught')
+  .map(c => loc(c.data, 'title', lang));
+
+const allPubsForCv = (await getCollection('publications'))
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+
+const mapCvPub = (p: typeof allPubsForCv[number]) => ({
+  ref: p.data.ref ?? '',
+  title: p.data.title,
+  journal: p.data.journal,
+  detail: p.data.detail ?? '',
+});
+const pubsDigital = allPubsForCv.filter(p => p.data.cvSection === 'digital').map(mapCvPub);
+const pubsEdTech = allPubsForCv.filter(p => p.data.cvSection === 'edtech').map(mapCvPub);
+const pubsBook = allPubsForCv.filter(p => p.data.cvSection === 'book').map(mapCvPub);
+
+const profiles = (await getCollection('academicProfiles')).sort(byOrder)
+  .map(p => ({ label: loc(p.data, 'label', lang), href: p.data.href, key: p.data.label }));
+const profileHref = (key: string, fallback: string) =>
+  profiles.find(p => p.key.toLowerCase().includes(key))?.href ?? fallback;
+const avesisUrl = profileHref('avesis', 'https://avesis.uludag.edu.tr/sbtosuntas');
+const scholarUrl = profileHref('scholar', avesisUrl);
+
+const projects = (await getCollection('projects')).sort(byOrder).map(p => ({
+  title: p.data.title,
+  titleEn: p.data.titleEn ?? '',
+  funder: loc(p.data, 'funder', lang) ?? '',
+  role: loc(p.data, 'role', lang) ?? '',
+  period: p.data.period ?? '',
+}));
+
+const service = (await getCollection('service')).sort(byOrder).map(s => ({
+  role: loc(s.data, 'role', lang),
+  venue: loc(s.data, 'venue', lang) ?? '',
+  period: loc(s.data, 'period', lang) ?? '',
+  desc: loc(s.data, 'desc', lang) ?? '',
+  url: s.data.url ?? '',
+}));
+---
+
+<Layout
+  title={t('cv.title')}
+  description={t('cv.desc')}
+>
+  <Navbar />
+
+  <main id="main-content" data-pagefind-body>
+
+    <!-- ─── Page header ───────────────────────────────────────────────────── -->
+    <div class="relative overflow-hidden bg-[#000000]">
+
+      <!-- Full-size photo -->
+      <img
+        src={cvHeroImage}
+        alt={siteName}
+        class="w-full block lg:max-h-[560px] object-cover object-[center_22%]"
+      />
+
+      <!-- Dot grid overlay -->
+      <div
+        class="absolute inset-0 opacity-25 pointer-events-none"
+        style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 24px 24px;"
+      ></div>
+
+      <!-- Dark gradient -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none"></div>
+
+      <!-- Overlay content -->
+      <div class="absolute bottom-0 left-0 right-0 px-6 sm:px-12 pb-10 pt-20">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+
+          <!-- Name & title -->
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-white/50 mb-3 block">
+              {t('cv.kicker')}
+            </span>
+            <h1 class="font-display font-800 text-3xl sm:text-5xl text-white leading-tight mb-2">
+              {siteName}
+            </h1>
+            <p class="text-white/60 text-sm sm:text-base">
+              {siteTitle}
+            </p>
+            {publishesAs && (
+              <p class="text-white/60 text-xs sm:text-sm mt-2">
+                {t('cv.publishesAs')} <span class="text-white font-semibold">{publishesAs}</span>
+              </p>
+            )}
+          </div>
+
+          <!-- Stats -->
+          <div class="flex items-center gap-8 shrink-0">
+            {[
+              { value: hIndex,           label: t('cv.stat.h') },
+              { value: citations,        label: t('cv.stat.c') },
+              { value: publicationCount, label: t('cv.stat.p') },
+            ].map(({ value, label }) => (
+              <div class="text-center">
+                <p class="font-display font-800 text-3xl sm:text-4xl text-white">{value}</p>
+                <p class="text-xs text-white/50 mt-1 uppercase tracking-widest">{label}</p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Sticky section nav ────────────────────────────────────────────── -->
+    <div class="bg-white border-b border-[#F4F4F4] sticky top-16 z-40 overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-6">
+        <nav aria-label={t('cv.navAria')} id="cv-nav" class="flex gap-1 py-3 whitespace-nowrap">
+          {[
+            ['contact',      t('cv.nav.contact')],
+            ['education',    t('cv.nav.education')],
+            ['appointments', t('cv.nav.appointments')],
+            ['projects',     t('cv.nav.projects')],
+            ['admin',        t('cv.nav.admin')],
+            ['service',      t('cv.nav.service')],
+            ['awards',       t('cv.nav.awards')],
+            ['teaching',     t('cv.nav.teaching')],
+            ['publications', t('cv.nav.publications')],
+          ].map(([id, label]) => (
+            <a
+              href={`#${id}`}
+              data-section={id}
+              class="cv-nav-link px-4 py-2 text-xs font-semibold text-[#6B6B6B] hover:text-[#000000] transition-colors duration-200"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-16 space-y-20">
+
+      <!-- ─── Contact ───────────────────────────────────────────────────────── -->
+      <section id="contact" class="scroll-mt-32" aria-labelledby="contact-cv-heading">
+        <h2 id="contact-cv-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 4h12l-6 5-6-5Z" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M2 4v9h12V4" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          {t('cv.contactInfo')}
+        </h2>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Email -->
+          <div class="bg-white border border-[#F4F4F4] p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-[#6B6B6B] mb-2">{t('cv.email')}</p>
+            <a href={`mailto:${email}`} class="text-sm font-medium text-[#000000] hover:underline break-all">
+              {email}
+            </a>
+          </div>
+          <!-- Phone -->
+          <div class="bg-white border border-[#F4F4F4] p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-[#6B6B6B] mb-2">{t('cv.phone')}</p>
+            <p class="text-sm font-medium text-[#000000]">{phone}</p>
+          </div>
+          <!-- Office -->
+          <div class="bg-white border border-[#F4F4F4] p-5 sm:col-span-2">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-[#6B6B6B] mb-2">{t('cv.office')}</p>
+            <address class="not-italic text-sm text-[#2F2F2F] leading-relaxed whitespace-pre-line">{address}</address>
+          </div>
+        </div>
+
+        <!-- Academic profiles -->
+        <div class="mt-4 bg-white border border-[#F4F4F4] p-5">
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-[#6B6B6B] mb-4">{t('cv.profiles')}</p>
+          <div class="flex flex-wrap gap-3">
+            {profiles.map(({ label, href }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#F4F4F4] text-xs font-medium text-[#2F2F2F] hover:border-[#000000] hover:text-[#000000] transition-colors duration-200"
+              >
+                {label}
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path d="M2 8L8 2M8 2H4M8 2v4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            ))}
+          </div>
+          {metricsNote && <p class="text-[11px] text-[#6B6B6B] mt-4">{metricsNote}</p>}
+        </div>
+      </section>
+
+      <!-- ─── Education ─────────────────────────────────────────────────────── -->
+      <section id="education" class="scroll-mt-32" aria-labelledby="education-heading">
+        <h2 id="education-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2L1 6l7 4 7-4-7-4Z" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M4 8v4l4 2 4-2V8" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          {t('cv.education')}
+        </h2>
+
+        <div class="relative border-l-2 border-[#F4F4F4] ml-3 pl-8 space-y-8">
+          {education.map(({ degree, institution, department, period, thesis, logo, initials }) => (
+            <div class="relative">
+              <span class="absolute -left-[2.65rem] top-1.5 w-4 h-4 bg-white border-2 border-[#000000]" aria-hidden="true"></span>
+              <p class="text-[10px] font-semibold text-[#6B6B6B] uppercase tracking-widest mb-2">{period}</p>
+              <div class="flex items-start gap-3">
+                <!-- University logo -->
+                <div class="shrink-0 w-9 h-9 border border-[#F4F4F4] bg-white flex items-center justify-center overflow-hidden mt-0.5 rounded-full">
+                  <img
+                    src={logo}
+                    alt={institution}
+                    class="w-full h-full object-contain p-0.5"
+                    onerror={`this.style.display='none';this.nextElementSibling.style.display='flex';`}
+                  />
+                  <span class="text-[8px] font-bold text-[#6B6B6B] hidden items-center justify-center w-full h-full text-center leading-tight px-0.5">
+                    {initials}
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <h3 class="font-display font-600 text-[#000000] text-base mb-0.5">{degree}</h3>
+                  <p class="text-sm font-medium text-[#000000]">{institution}</p>
+                  <p class="text-xs text-[#6B6B6B] mt-0.5">{department}</p>
+                  {thesis && (
+                    <p class="text-xs text-[#6B6B6B] mt-2 italic border-l-2 border-[#F4F4F4] pl-3">
+                      <span class="font-semibold not-italic text-[#2F2F2F]">{t('cv.thesis')}</span> {thesis}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── Academic Appointments ────────────────────────────────────────── -->
+      <section id="appointments" class="scroll-mt-32" aria-labelledby="appointments-heading">
+        <h2 id="appointments-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="12" height="10" stroke="#000000" stroke-width="1.5"/>
+              <path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M5 9h6M5 12h4" stroke="#000000" stroke-width="1.25" stroke-linecap="round"/>
+            </svg>
+          </span>
+          {t('cv.appointments')}
+        </h2>
+
+        <div class="space-y-3">
+          {appointments.map(({ role, institution, period, current, logo, initials }) => (
+            <div class={`flex flex-col sm:flex-row sm:items-center gap-4 p-4 border ${current ? 'bg-[#F4F4F4] border-[#949494]' : 'bg-white border-[#F4F4F4]'}`}>
+
+              <!-- University logo -->
+              <div class="shrink-0 w-10 h-10 border border-[#F4F4F4] bg-white flex items-center justify-center overflow-hidden rounded-full">
+                <img
+                  src={logo}
+                  alt={institution}
+                  class="w-full h-full object-contain p-1"
+                  onerror={`this.style.display='none';this.nextElementSibling.style.display='flex';`}
+                />
+                <span class="text-[9px] font-bold text-[#6B6B6B] hidden items-center justify-center w-full h-full text-center leading-tight px-0.5">
+                  {initials}
+                </span>
+              </div>
+
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-600 text-[#000000] text-sm">{role}</h3>
+                  {current && (
+                    <span class="px-2 py-0.5 bg-[#F4F4F4] text-[#000000] text-[10px] font-semibold uppercase tracking-widest">
+                      {t('cv.current')}
+                    </span>
+                  )}
+                </div>
+                <p class="text-xs text-[#6B6B6B] mt-0.5">{institution}</p>
+              </div>
+              <span class="shrink-0 text-xs font-medium text-[#6B6B6B] tabular-nums">{period}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── Research Projects ─────────────────────────────────────────────── -->
+      <section id="projects" class="scroll-mt-32" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 13h12" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M4 13V8M8 13V3M12 13V6" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          {t('cv.projects')}
+        </h2>
+
+        <div class="space-y-3">
+          {projects.map(({ title, titleEn, funder, role, period }) => (
+            <div class="flex flex-col sm:flex-row sm:items-start gap-4 p-4 border border-[#F4F4F4] bg-white">
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 bg-[#F4F4F4] text-[#000000] text-[10px] font-semibold uppercase tracking-widest">{role}</span>
+                  <span class="text-xs text-[#6B6B6B]">{funder}</span>
+                </div>
+                <h3 class="font-display font-600 text-[#000000] text-sm leading-snug">{lang === 'tr' ? title : (titleEn || title)}</h3>
+                {titleEn && <p class="text-xs text-[#6B6B6B] mt-1 italic" lang={lang === 'tr' ? 'en' : 'tr'}>{lang === 'tr' ? titleEn : title}</p>}
+              </div>
+              <span class="shrink-0 text-xs font-medium text-[#6B6B6B] tabular-nums">{period}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── Administrative Roles ──────────────────────────────────────────── -->
+      <section id="admin" class="scroll-mt-32" aria-labelledby="admin-heading">
+        <h2 id="admin-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="#000000" stroke-width="1.5"/>
+              <path d="M8 5v3l2 2" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          {t('cv.admin')}
+        </h2>
+
+        <div class="space-y-3">
+          {adminRoles.map(({ role, institution, period, logo, initials }) => (
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 border border-[#F4F4F4] bg-white">
+              <!-- University logo -->
+              <div class="shrink-0 w-10 h-10 border border-[#F4F4F4] bg-white flex items-center justify-center overflow-hidden rounded-full">
+                <img
+                  src={logo}
+                  alt={institution}
+                  class="w-full h-full object-contain p-1"
+                  onerror={`this.style.display='none';this.nextElementSibling.style.display='flex';`}
+                />
+                <span class="text-[9px] font-bold text-[#6B6B6B] hidden items-center justify-center w-full h-full text-center leading-tight px-0.5">
+                  {initials}
+                </span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-display font-600 text-[#000000] text-sm">{role}</h3>
+                <p class="text-xs text-[#6B6B6B] mt-0.5">{institution}</p>
+              </div>
+              <span class="shrink-0 text-xs font-medium text-[#6B6B6B] tabular-nums">{period}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── Editorial & Reviewing ─────────────────────────────────────────── -->
+      <section id="service" class="scroll-mt-32" aria-labelledby="service-heading">
+        <h2 id="service-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 13l1-3 7-7 2 2-7 7-3 1Z" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          {t('cv.service')}
+        </h2>
+
+        <div class="space-y-3">
+          {service.map(({ role, venue, period, desc, url }) => (
+            <div class="flex flex-col sm:flex-row sm:items-start gap-4 p-4 border border-[#F4F4F4] bg-white">
+              <div class="flex-1">
+                <h3 class="font-display font-600 text-[#000000] text-sm">{role}</h3>
+                <p class="text-xs text-[#6B6B6B] mt-0.5 leading-relaxed">{venue}</p>
+                {desc && <p class="text-xs text-[#6B6B6B] mt-1">{desc}</p>}
+                {url && (
+                  <a href={url} target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-semibold text-[#000000] underline underline-offset-2">
+                    {t('cv.callForPapers')}
+                  </a>
+                )}
+              </div>
+              <span class="shrink-0 text-xs font-medium text-[#6B6B6B] tabular-nums">{period}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── Awards & Fellowships ──────────────────────────────────────────── -->
+      <section id="awards" class="scroll-mt-32" aria-labelledby="awards-heading">
+        <h2 id="awards-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2l1.5 3.5L13 6l-2.5 2.5.5 3.5L8 10.5 5 12l.5-3.5L3 6l3.5-.5L8 2Z" stroke="#000000" stroke-width="1.25" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          {t('cv.awards')}
+        </h2>
+
+        <!-- University recognition -->
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-[#2F2F2F] mb-4">{t('cv.uniAwards')}</h3>
+        <div class="bg-[#F4F4F4] border border-[#949494] mb-8 overflow-hidden">
+          {awardPhoto && (
+            <img src={awardPhoto} alt={t('cv.awardPhotoAlt')} class="w-full object-cover block" />
+          )}
+          <div class="divide-y divide-white">
+            {universityAwards.map(({ title, issuer, year, desc }) => (
+              <div class="p-5 flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p class="font-display font-600 text-[#000000] text-sm">{title}</p>
+                  {issuer && <p class="text-xs text-[#6B6B6B] mt-1">{issuer}</p>}
+                  {desc && <p class="text-xs text-[#6B6B6B] mt-1 leading-relaxed max-w-xl">{desc}</p>}
+                </div>
+                <span class="shrink-0 px-3 py-1 bg-white text-[#000000] text-xs font-semibold">{year}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- TÜBİTAK incentive awards -->
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-[#2F2F2F] mb-4">{t('cv.tubitakAwards')}</h3>
+        <div class="space-y-2 mb-10">
+          {tubitakAwards.map(({ year, topic }) => (
+            <div class="flex gap-4 items-start p-4 bg-white border border-[#F4F4F4]">
+              <span class="shrink-0 text-xs font-semibold text-[#000000] w-28 pt-0.5 tabular-nums">{year}</span>
+              <p class="text-sm text-[#2F2F2F] leading-relaxed italic">"{topic}"</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- TÜBİTAK fellowships -->
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-[#2F2F2F] mb-4">{t('cv.fellowships')}</h3>
+        <div class="grid sm:grid-cols-2 gap-3">
+          {tubitakFellowships.map(({ period, program }) => (
+            <div class="flex gap-4 items-start p-4 bg-white border border-[#F4F4F4]">
+              <span class="shrink-0 text-xs font-semibold text-[#000000] w-24 pt-0.5 tabular-nums">{period}</span>
+              <p class="text-sm text-[#2F2F2F]">{program}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── Teaching & Mentoring ──────────────────────────────────────────── -->
+      <section id="teaching" class="scroll-mt-32" aria-labelledby="teaching-heading">
+        <h2 id="teaching-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="3" width="12" height="9" stroke="#000000" stroke-width="1.5"/>
+              <path d="M6 12v2M10 12v2M4 14h8" stroke="#000000" stroke-width="1.25" stroke-linecap="round"/>
+              <path d="M5 7h6M7 9.5h2" stroke="#000000" stroke-width="1.25" stroke-linecap="round"/>
+            </svg>
+          </span>
+          {t('cv.teaching')}
+        </h2>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+
+          <!-- Courses designed -->
+          <div class="bg-white border border-[#F4F4F4] p-6">
+            <h3 class="font-display font-600 text-[#000000] text-sm mb-4">{t('cv.coursesDesigned')}</h3>
+            <ul class="space-y-3 list-none p-0">
+              {courses.map(({ level, name }) => (
+                <li class="text-sm">
+                  <span class={`inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest mr-2 ${level === 'Graduate' ? 'bg-[#F4F4F4] text-[#000000]' : 'bg-[#F4F4F4] text-[#000000]'}`}>
+                    {level}
+                  </span>
+                  <span class="text-[#2F2F2F]">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Courses taught -->
+          <div class="bg-white border border-[#F4F4F4] p-6">
+            <h3 class="font-display font-600 text-[#000000] text-sm mb-4">{t('cv.coursesTaught')}</h3>
+            <ul class="space-y-2 list-none p-0">
+              {taught.map(c => (
+                <li class="flex items-start gap-2 text-sm text-[#2F2F2F]">
+                  <span class="mt-1.5 shrink-0 w-1.5 h-1.5 bg-[#000000]" aria-hidden="true"></span>
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Theses supervised -->
+          <div class="bg-white border border-[#F4F4F4] p-6">
+            <h3 class="font-display font-600 text-[#000000] text-sm mb-4">{t('cv.thesisSupervision')}</h3>
+            <div class="text-sm text-[#2F2F2F] leading-relaxed">
+              <span class="inline-block px-2 py-0.5 bg-[#F4F4F4] text-[#000000] text-[10px] font-semibold uppercase tracking-widest mb-2">
+                {t('cv.mastersCo')}
+              </span>
+              <p class="italic text-[#6B6B6B] leading-relaxed">
+                "Do We Trust AI As It Is? Extending The UTAUT Model to Explore the Acceptance of
+                AI-Based Recruitment Tools from the User's Perspective"
+              </p>
+              <p class="text-xs text-[#6B6B6B] mt-2">A. Aktaş · 2024 · Rhine-Waal University of Applied Sciences</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Selected Publications ─────────────────────────────────────────── -->
+      <section id="publications" class="scroll-mt-32" aria-labelledby="publications-heading">
+        <h2 id="publications-heading" class="cv-section-heading">
+          <span class="cv-icon bg-[#F4F4F4]">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="3" y="2" width="10" height="12" stroke="#000000" stroke-width="1.5"/>
+              <path d="M6 5h4M6 8h4M6 11h2" stroke="#000000" stroke-width="1.25" stroke-linecap="round"/>
+            </svg>
+          </span>
+          {t('cv.selectedPubs')}
+        </h2>
+
+        <!-- Digital behaviours -->
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-[#2F2F2F] mb-5">{t('cv.pubsDigital')}</h3>
+        <ol class="space-y-4 list-none p-0 mb-12">
+          {pubsDigital.map(({ ref, title, journal, detail }, i) => (
+            <li class="flex gap-5 bg-white border border-[#F4F4F4] p-6 hover:shadow-md transition-shadow duration-200">
+              <span class="shrink-0 w-7 h-7 bg-[#F4F4F4] flex items-center justify-center text-[#000000] text-xs font-bold" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div>
+                <p class="text-xs text-[#6B6B6B] mb-1">{ref}</p>
+                <p class="font-display font-600 text-sm text-[#000000] leading-snug mb-1">{title}</p>
+                <p class="text-xs text-[#000000] italic">{journal}<span class="text-[#6B6B6B] not-italic">, {detail}</span></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <!-- Ed tech -->
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-[#2F2F2F] mb-5">{t('cv.pubsEdtech')}</h3>
+        <ol class="space-y-4 list-none p-0 mb-12">
+          {pubsEdTech.map(({ ref, title, journal, detail }, i) => (
+            <li class="flex gap-5 bg-white border border-[#F4F4F4] p-6 hover:shadow-md transition-shadow duration-200">
+              <span class="shrink-0 w-7 h-7 bg-[#F4F4F4] flex items-center justify-center text-[#000000] text-xs font-bold" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div>
+                <p class="text-xs text-[#6B6B6B] mb-1">{ref}</p>
+                <p class="font-display font-600 text-sm text-[#000000] leading-snug mb-1">{title}</p>
+                <p class="text-xs text-[#2F2F2F] italic">{journal}<span class="text-[#6B6B6B] not-italic">, {detail}</span></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <!-- Books -->
+        {pubsBook.length > 0 && (
+          <>
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-[#2F2F2F] mb-5">{t('cv.books')}</h3>
+            {pubsBook.map(({ ref, title }) => (
+              <div class="bg-white border border-[#F4F4F4] p-6 flex gap-5 mb-4">
+                <span class="shrink-0 w-7 h-7 bg-[#F4F4F4] flex items-center justify-center text-[#000000] text-xs font-bold" aria-hidden="true">B</span>
+                <div>
+                  <p class="text-xs text-[#6B6B6B] mb-1">{ref}</p>
+                  <p class="font-display font-600 text-sm text-[#000000]">{title}</p>
+                </div>
+              </div>
+            ))}
+          </>
+        )}
+
+        <p class="mt-8 text-sm text-[#6B6B6B] text-center">
+          {publicationCount ? t('cv.completeRecordN', { n: publicationCount }) : t('cv.completeRecord')}
+          <a href={avesisUrl} target="_blank" rel="noopener noreferrer" class="text-[#000000] font-medium hover:underline">AVESİS</a>
+          {t('or')}
+          <a href={scholarUrl} target="_blank" rel="noopener noreferrer" class="text-[#000000] font-medium hover:underline">Google Scholar</a>.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .cv-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-family-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #000000;
+    margin-bottom: 1.75rem;
+  }
+  .cv-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0;
+    flex-shrink: 0;
+  }
+
+  /* Active nav tab */
+  .cv-nav-link.active {
+    color: #000000;
+    font-weight: 800;
+  }
+</style>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.cv-nav-link');
+  const sections = Array.from(links).map(l => document.getElementById(l.dataset.section!)).filter(Boolean) as HTMLElement[];
+
+  let scrolling = false;
+  let scrollTimer: ReturnType<typeof setTimeout>;
+
+  function setActive(id: string) {
+    links.forEach(l => l.classList.toggle('active', l.dataset.section === id));
+    const activeLink = document.querySelector<HTMLElement>(`.cv-nav-link[data-section="${id}"]`);
+    activeLink?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  // Click: lock observer, set active, unlock after scroll settles
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      scrolling = true;
+      setActive(link.dataset.section!);
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => { scrolling = false; }, 800);
+    });
+  });
+
+  // Scroll spy — only fires when not locked by a click
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (scrolling) return;
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
+  );
+
+  sections.forEach(s => observer.observe(s));
+  setActive(sections[0]?.id ?? 'contact');
+</script>
