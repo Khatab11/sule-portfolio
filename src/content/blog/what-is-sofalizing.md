@@ -10,14 +10,14 @@ Many of us now keep up with friends through messages, video calls and social med
 
 ## Defining the Term
 
-The word is a portmanteau of "sofa" and "socializing." It may sound informal, but it captures something that can be measured. To study it, my colleagues and I developed the Sofalizing Scale.
+The word is a portmanteau of "sofa" and "socializing." It may sound informal, but it captures something that can be measured. To study it, my colleagues and I developed the Sofalizing Scale, which has 11 items in two subdimensions: online displacement and social compensation.
 
 ## What Our Studies Show
 
 My research on sofalizing has focused on emerging adults, mostly university students.
 
 - In a study with 666 university students, social anxiety was indirectly associated with sofalizing through social media addiction, and social media addiction had a moderate effect on sofalizing. Social connectedness had no indirect association with sofalizing.
-- In a study with 604 university students, sofalizing partially mediated the relationship between social anxiety and social media addiction.
+- In a study with 604 university students, social anxiety was positively related to social media addiction both directly and through sofalizing, which partially mediated the relationship.
 - With colleagues in the Philippines, we used the Sofalizing Scale in a mixed-methods study with 527 participants from Generations X, Y and Z. Sofalizing did not differ significantly across the generations. A further study looks at sofalizing and the Big Five personality traits among Filipino young adults.
 
 ## Why It Matters

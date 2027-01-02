@@ -23,7 +23,7 @@ Motivations that are commonly discussed in this literature include:
 - **Memory-keeping**: platforms serve as informal family archives
 - **Identity expression**: sharing parenthood is part of how people present themselves
 
-To measure the behavior more precisely, we developed the Sharenting Behavior Scale with 1,483 parents. In that study, sharenting was positively associated with fear of missing out, social presence and social media addiction.
+To measure the behavior more precisely, we developed the Sharenting Behavior Scale with 1,483 parents in Türkiye. The scale has 30 items in six dimensions. In that study, sharenting scores were positively correlated with fear of missing out (r = .42), social presence (r = .37) and social media addiction (r = .31).
 
 ## The Privacy Costs
 

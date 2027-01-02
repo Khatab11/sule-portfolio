@@ -26,7 +26,7 @@ These are findings from specific studies and samples. They show that phubbing ma
 
 ## What Predicts Phubbing
 
-My own work has focused on *why* phubbing happens. In a study with 409 university students, we examined phubbing together with mobile phone, SMS, internet, social media and game addictions, using structural equation modeling. The most important determinants of phubbing were mobile phone, SMS, social media and internet addictions.
+My own work has focused on *why* phubbing happens. Because no measure existed at the time, we first developed the Phubbing Scale from focus group interviews. Then, in a study with 409 university students in Turkey, we examined phubbing together with mobile phone, SMS, internet, social media and game addictions. Together these explained 54% of the variance in phubbing. Mobile phone addiction was the strongest predictor, followed by social media, SMS and internet addictions, all in the positive direction. Game addiction was not a significant predictor.
 
 This is why we described phubbing as the sum of many virtual addictions: the phone is the device, but what pulls attention away from the person in front of us is the set of habits that live on it.
 
