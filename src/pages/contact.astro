@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import { getCollection, getEntry } from 'astro:content';
 
 const settings = (await getEntry('siteSettings', 'settings'))?.data;
-const contactHeroImage = settings?.contactHeroImage ?? '/images/Sule contact.png';
-const siteName = settings?.name ?? 'Şule Betül Tosuntaş';
+const contactHeroImage = settings?.contactHeroImage ?? '/images/contactHeroImage.webp';
+const siteName = settings?.name ?? 'Şule Betül Tosuntaş Abdellah';
 const email = settings?.email ?? 'sbtosuntas@uludag.edu.tr';
 const phone = settings?.phone ?? '+90 224 275 5031';
 const address = settings?.address ?? 'Bursa Uludağ Üniversitesi, Eğitim Fakültesi B Blok, Eğitim Bilimleri Bölümü, Office 110, Görükle Kampüsü Nilüfer / BURSA, Turkey';
@@ -38,12 +38,12 @@ const profiles = (await getCollection('academicProfiles'))
 ---
 
 <Layout
-  title="Contact — Doç. Dr. Şule Betül Tosuntaş"
-  description="Contact details and academic profiles for Doç. Dr. Şule Betül Tosuntaş at Bursa Uludağ Üniversitesi."
+  title="Contact | Doç. Dr. Şule Betül Tosuntaş Abdellah"
+  description="Contact details and academic profiles for Doç. Dr. Şule Betül Tosuntaş Abdellah at Bursa Uludağ Üniversitesi."
 >
   <Navbar />
 
-  <main id="main-content">
+  <main id="main-content" data-pagefind-body>
 
     <!-- ─── Page header ───────────────────────────────────────────────────── -->
     <div class="bg-[#F4F4F4] border-b border-[#F4F4F4]">
@@ -57,7 +57,7 @@ const profiles = (await getCollection('academicProfiles'))
           <h1 class="font-display font-700 text-3xl sm:text-4xl text-[#000000]">
             Get in Touch
           </h1>
-          <p class="text-[#949494] mt-3">
+          <p class="text-[#6B6B6B] mt-3">
             Reach out for research collaboration, conference invitations, or academic enquiries.
           </p>
         </div>
@@ -92,7 +92,7 @@ const profiles = (await getCollection('academicProfiles'))
               </svg>
             </span>
             <div>
-              <p class="text-xs font-semibold text-[#949494] uppercase tracking-widest mb-1">Email</p>
+              <p class="text-xs font-semibold text-[#6B6B6B] uppercase tracking-widest mb-1">Email</p>
               <a
                 href={`mailto:${email}`}
                 class="text-[#000000] font-medium text-sm hover:text-[#000000] transition-colors duration-200"
@@ -110,7 +110,7 @@ const profiles = (await getCollection('academicProfiles'))
               </svg>
             </span>
             <div>
-              <p class="text-xs font-semibold text-[#949494] uppercase tracking-widest mb-1">Office Phone</p>
+              <p class="text-xs font-semibold text-[#6B6B6B] uppercase tracking-widest mb-1">Office Phone</p>
               <p class="text-[#000000] font-medium text-sm">{phone}</p>
             </div>
           </div>
@@ -124,7 +124,7 @@ const profiles = (await getCollection('academicProfiles'))
               </svg>
             </span>
             <div>
-              <p class="text-xs font-semibold text-[#949494] uppercase tracking-widest mb-1">Address</p>
+              <p class="text-xs font-semibold text-[#6B6B6B] uppercase tracking-widest mb-1">Address</p>
               <address class="not-italic text-sm text-[#2F2F2F] leading-relaxed whitespace-pre-line">{address}</address>
             </div>
           </div>
@@ -140,7 +140,7 @@ const profiles = (await getCollection('academicProfiles'))
           <h2 id="profiles-heading" class="font-display font-700 text-xl text-[#000000] mb-2">
             Academic Links &amp; Profiles
           </h2>
-          <p class="text-sm text-[#949494] mb-8 leading-relaxed">
+          <p class="text-sm text-[#6B6B6B] mb-8 leading-relaxed">
             Find my complete publication list, citation metrics, and full-text papers on these platforms.
           </p>
 
@@ -154,16 +154,16 @@ const profiles = (await getCollection('academicProfiles'))
                   class="group flex items-start gap-4 bg-white border border-[#F4F4F4] p-5 hover:border-[#000000] hover:shadow-md transition-all duration-200"
                   aria-label={`${label} — opens in a new tab`}
                 >
-                  <span class="shrink-0 w-10 h-10 bg-[#F4F4F4] border border-[#F4F4F4] flex items-center justify-center text-[#949494] group-hover:text-[#000000] group-hover:border-[#000000] group-hover:bg-[#F4F4F4] transition-colors duration-200">
+                  <span class="shrink-0 w-10 h-10 bg-[#F4F4F4] border border-[#F4F4F4] flex items-center justify-center text-[#6B6B6B] group-hover:text-[#000000] group-hover:border-[#000000] group-hover:bg-[#F4F4F4] transition-colors duration-200">
                     <Fragment set:html={icon} />
                   </span>
                   <div class="min-w-0">
                     <p class="font-display font-600 text-sm text-[#000000] group-hover:text-[#000000] transition-colors duration-200 mb-0.5">
                       {label}
                     </p>
-                    <p class="text-xs text-[#949494] truncate">{desc}</p>
+                    <p class="text-xs text-[#6B6B6B] truncate">{desc}</p>
                   </div>
-                  <svg class="shrink-0 mt-0.5 ml-auto text-[#949494] group-hover:text-[#000000] transition-colors duration-200" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <svg class="shrink-0 mt-0.5 ml-auto text-[#6B6B6B] group-hover:text-[#000000] transition-colors duration-200" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                     <path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </a>
@@ -182,7 +182,7 @@ const profiles = (await getCollection('academicProfiles'))
           <h2 id="form-heading" class="font-display font-700 text-xl text-[#000000] mb-2">
             Send a Message
           </h2>
-          <p class="text-sm text-[#949494] mb-8">
+          <p class="text-sm text-[#6B6B6B] mb-8">
             For research collaboration, conference invitations, or academic enquiries.
           </p>
 
@@ -203,7 +203,7 @@ const profiles = (await getCollection('academicProfiles'))
 
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
-                <label for="name" class="block text-xs font-semibold text-[#949494] uppercase tracking-widest mb-1.5">
+                <label for="name" class="block text-xs font-semibold text-[#6B6B6B] uppercase tracking-widest mb-1.5">
                   Full Name <span class="text-[#000000]">*</span>
                 </label>
                 <input
@@ -213,11 +213,11 @@ const profiles = (await getCollection('academicProfiles'))
                   required
                   autocomplete="name"
                   placeholder="Your name"
-                  class="w-full border border-[#F4F4F4] bg-[#F4F4F4] px-4 py-3 text-sm text-[#000000] placeholder:text-[#949494] focus:outline-none focus:border-[#000000] transition-colors duration-200"
+                  class="w-full border border-[#F4F4F4] bg-[#F4F4F4] px-4 py-3 text-sm text-[#000000] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#000000] transition-colors duration-200"
                 />
               </div>
               <div>
-                <label for="email" class="block text-xs font-semibold text-[#949494] uppercase tracking-widest mb-1.5">
+                <label for="email" class="block text-xs font-semibold text-[#6B6B6B] uppercase tracking-widest mb-1.5">
                   Email <span class="text-[#000000]">*</span>
                 </label>
                 <input
@@ -227,13 +227,13 @@ const profiles = (await getCollection('academicProfiles'))
                   required
                   autocomplete="email"
                   placeholder="your@email.com"
-                  class="w-full border border-[#F4F4F4] bg-[#F4F4F4] px-4 py-3 text-sm text-[#000000] placeholder:text-[#949494] focus:outline-none focus:border-[#000000] transition-colors duration-200"
+                  class="w-full border border-[#F4F4F4] bg-[#F4F4F4] px-4 py-3 text-sm text-[#000000] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#000000] transition-colors duration-200"
                 />
               </div>
             </div>
 
             <div>
-              <label for="subject" class="block text-xs font-semibold text-[#949494] uppercase tracking-widest mb-1.5">
+              <label for="subject" class="block text-xs font-semibold text-[#6B6B6B] uppercase tracking-widest mb-1.5">
                 Subject <span class="text-[#000000]">*</span>
               </label>
               <input
@@ -242,12 +242,12 @@ const profiles = (await getCollection('academicProfiles'))
                 name="subject_line"
                 required
                 placeholder="Research collaboration, conference invitation…"
-                class="w-full border border-[#F4F4F4] bg-[#F4F4F4] px-4 py-3 text-sm text-[#000000] placeholder:text-[#949494] focus:outline-none focus:border-[#000000] transition-colors duration-200"
+                class="w-full border border-[#F4F4F4] bg-[#F4F4F4] px-4 py-3 text-sm text-[#000000] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#000000] transition-colors duration-200"
               />
             </div>
 
             <div>
-              <label for="message" class="block text-xs font-semibold text-[#949494] uppercase tracking-widest mb-1.5">
+              <label for="message" class="block text-xs font-semibold text-[#6B6B6B] uppercase tracking-widest mb-1.5">
                 Message <span class="text-[#000000]">*</span>
               </label>
               <textarea
@@ -256,7 +256,7 @@ const profiles = (await getCollection('academicProfiles'))
                 required
                 rows="6"
                 placeholder="Write your message here…"
-                class="w-full border border-[#F4F4F4] bg-[#F4F4F4] px-4 py-3 text-sm text-[#000000] placeholder:text-[#949494] focus:outline-none focus:border-[#000000] transition-colors duration-200 resize-none"
+                class="w-full border border-[#F4F4F4] bg-[#F4F4F4] px-4 py-3 text-sm text-[#000000] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#000000] transition-colors duration-200 resize-none"
               ></textarea>
             </div>
 
@@ -287,7 +287,7 @@ const profiles = (await getCollection('academicProfiles'))
       <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
           <p class="font-display font-600 text-[#000000] text-sm mb-1">{institution}</p>
-          <p class="text-sm text-[#949494]">{settings?.officeLocation ?? 'Görükle Kampüsü · Nilüfer · Bursa'}</p>
+          <p class="text-sm text-[#6B6B6B]">{settings?.officeLocation ?? 'Görükle Kampüsü · Nilüfer · Bursa'}</p>
         </div>
         <a
           href="https://maps.google.com/?q=Bursa+Uludağ+Üniversitesi+Görükle+Kampüsü"

@@ -2,7 +2,7 @@
 title: "Sharenting and the Privacy We Trade Away for Our Children"
 date: 2025-06-18
 description: "When parents publicly share photos and information about their children on social media, who bears the cost? A look at the psychological drivers and privacy risks behind sharenting."
-image: "/images/Parent and Child Image.png"
+image: "/images/track-sharenting.webp"
 tags: ["sharenting", "privacy", "parenting", "social media"]
 ---
 

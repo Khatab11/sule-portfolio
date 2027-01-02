@@ -25,8 +25,12 @@ const publications = defineCollection({
     note: z.string().optional(),
     desc: z.string().optional(),
     isBook: z.boolean().default(false),
+    authors: z.string().optional(),
+    url: z.string().optional(),
+    index: z.string().optional(),
+    pubType: z.enum(['article', 'chapter', 'book']).default('article'),
     trackId: z
-      .enum(['sofalizing', 'sharenting', 'phubbing', 'social-media-addiction'])
+      .enum(['sofalizing', 'sharenting', 'phubbing', 'social-media-addiction', 'technology-in-education'])
       .optional(),
     featured: z.boolean().default(false),
     order: z.number().default(0),
@@ -114,6 +118,32 @@ const teaching = defineCollection({
   }),
 });
 
+// ─── CV: Research Projects ──────────────────────────────────────────────────
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.{md,yaml}', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    titleEn: z.string().optional(),
+    funder: z.string().optional(),
+    role: z.string().optional(),
+    period: z.string().optional(),
+    order: z.number().default(0),
+  }),
+});
+
+// ─── CV: Editorial and reviewing service ────────────────────────────────────
+const service = defineCollection({
+  loader: glob({ pattern: '**/*.{md,yaml}', base: './src/content/service' }),
+  schema: z.object({
+    role: z.string(),
+    venue: z.string().optional(),
+    period: z.string().optional(),
+    desc: z.string().optional(),
+    url: z.string().optional(),
+    order: z.number().default(0),
+  }),
+});
+
 // ─── Contact: Academic Profiles ─────────────────────────────────────────────
 const academicProfiles = defineCollection({
   loader: glob({ pattern: '**/*.{md,yaml}', base: './src/content/academic-profiles' }),
@@ -172,6 +202,8 @@ const siteSettings = defineCollection({
     hIndex: z.string().optional(),
     citations: z.string().optional(),
     publicationCount: z.string().optional(),
+    publishesAs: z.string().optional(),
+    metricsNote: z.string().optional(),
   }),
 });
 
@@ -196,6 +228,8 @@ export const collections = {
   adminRoles,
   awards,
   teaching,
+  projects,
+  service,
   academicProfiles,
   navLinks,
   siteSettings,

@@ -10,7 +10,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://sule-bt-abdellah.vercel.app',
+  site: 'https://suleabdellah.com',
   // Default pages remain static; /admin, /api/*, /keystatic/* opt into SSR
   // individually with `export const prerender = false`.
   output: 'static',
@@ -20,7 +20,10 @@ export default defineConfig({
   integrations: [
     react(),
     keystatic(),
-    sitemap(),
+    sitemap({
+      // Keep the private management pages and the search page out of the sitemap
+      filter: (page) => !/\/(admin|keystatic|search)(\/|$)/.test(new URL(page).pathname),
+    }),
     mdx(),
     markdoc(),
   ],

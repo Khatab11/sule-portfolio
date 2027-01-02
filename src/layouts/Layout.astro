@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { getCollection, getEntry } from 'astro:content';
 import '../styles/global.css';
 
 interface Props {
@@ -10,11 +11,32 @@ interface Props {
 
 const {
   title,
-  description = 'Doç. Dr. Şule Betül Tosuntaş — Academic portfolio, publications, and research at Bursa Uludağ Üniversitesi.',
-  image = '/images/sule.png',
+  description = 'Doç. Dr. Şule Betül Tosuntaş Abdellah: academic portfolio, publications, and research at Bursa Uludağ Üniversitesi.',
+  image = '/images/og-default.jpg',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// Structured data, so search engines connect the site, both surnames and the academic profiles
+const settings = (await getEntry('siteSettings', 'settings'))?.data;
+const fullName = (settings?.name ?? 'Şule Betül Tosuntaş Abdellah').replace(/^Doç\. Dr\.\s*/, '');
+const sameAs = (await getCollection('academicProfiles'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((p) => p.data.href)
+  // personal profile pages only (skips bare home pages such as the faculty site)
+  .filter((href) => /^https?:\/\/[^/]+\/.+/.test(href));
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: fullName,
+  alternateName: ['Şule Betül Tosuntaş', 'Ş. B. Tosuntaş', 'Sule Betul Tosuntas', 'Şule Betül Abdellah'],
+  honorificPrefix: 'Doç. Dr.',
+  jobTitle: 'Associate Professor',
+  affiliation: { '@type': 'CollegeOrUniversity', name: settings?.institution ?? 'Bursa Uludağ Üniversitesi' },
+  url: Astro.site?.href,
+  email: settings?.email,
+  sameAs,
+};
 ---
 
 <!doctype html>
@@ -38,8 +60,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <title>{title}</title>
 
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+
     <!-- RSS feed discovery -->
-    <link rel="alternate" type="application/rss+xml" title="Şule Betül Tosuntaş — Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Şule Betül Tosuntaş Abdellah | Blog" href="/rss.xml" />
 
     <!-- Google Fonts: Quicksand -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
