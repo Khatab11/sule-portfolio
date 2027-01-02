@@ -1,3 +1,4 @@
 label: "Search"
 href: "/search"
-order: 5
+order: 6
+labelTr: "Ara"
