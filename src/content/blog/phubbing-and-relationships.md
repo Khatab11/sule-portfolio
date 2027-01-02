@@ -20,7 +20,7 @@ Researchers also distinguish between contexts, for example *partner phubbing* wi
 
 In an experiment by Chotpitayasunondh and Douglas (2018), participants imagined themselves in a conversation in which their partner phubbed them extensively, partially or not at all. The more they were phubbed, the lower they rated the quality of the communication and their satisfaction with the relationship. Reduced feelings of belonging explained part of this effect.
 
-Partner phubbing has also been studied in relation to relationship satisfaction among romantic partners (Roberts & David, 2016).
+Roberts and David (2016) studied partner phubbing in a survey of 145 adults in the United States. Partner phubbing was linked to more conflict over phone use, and that conflict was linked to lower relationship satisfaction. Through relationship satisfaction, it was also indirectly related to lower life satisfaction and more depressive symptoms.
 
 These are findings from specific studies and samples. They show that phubbing matters for how a conversation is experienced; they do not tell us how large the effect is for any particular couple or friendship.
 

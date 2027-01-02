@@ -10,18 +10,20 @@ Every day, parents post photos of their children online: a first step, a birthda
 
 ## A Growing Phenomenon
 
-In a systematic review published in 2024, Mark D. Griffiths and I examined 61 empirical studies on sharenting. The review points to the growing prevalence of the practice. What parents share, such as photos, names, school details, locations and milestones, forms a digital record that the child had no part in creating and cannot easily erase.
+In a systematic review published in 2024, Mark D. Griffiths and I examined 61 empirical studies on sharenting. The review points to the growing prevalence of the practice. One industry survey cited in the review (Nominet, 2018) estimated that parents share almost 1,500 pictures of their child online before the child's fifth birthday. What parents share, such as photos, names, school details, locations and milestones, forms a digital record that the child had no part in creating and cannot easily erase.
 
 ## What Does the Research Look At?
 
 The studies we reviewed fell into six themes: the characteristics of sharenting, children's privacy, professional sharenting, children's perspectives, factors affecting sharenting, and social media dilemmas.
 
-Motivations that are commonly discussed in this literature include:
+Motivations reported in the studies we reviewed include:
 
-- **Social validation**: likes and comments are rewarding
-- **Community building**: parents connect with others going through similar experiences
-- **Memory-keeping**: platforms serve as informal family archives
-- **Identity expression**: sharing parenthood is part of how people present themselves
+- **Social approval**: likes and comments work as validation of one's parenting
+- **Connection and support**: keeping in touch with family and friends and receiving parenting support
+- **Memory-keeping**: collecting and documenting a child's milestones
+- **Self-presentation**: showing oneself as a good parent
+
+A recurring finding is a privacy paradox: parents who are concerned about their children's privacy, and parents with good digital skills, often keep sharing anyway.
 
 To measure the behavior more precisely, we developed the Sharenting Behavior Scale with 1,483 parents in Türkiye. The scale has 30 items in six dimensions. In that study, sharenting scores were positively correlated with fear of missing out (r = .42), social presence (r = .37) and social media addiction (r = .31).
 
@@ -29,7 +31,7 @@ To measure the behavior more precisely, we developed the Sharenting Behavior Sca
 
 The risks are layered. Images and information shared about a child can be taken out of context and reused by others. Over the longer term, children grow up with a digital identity that was shaped by other people before they were able to consent to it or manage it.
 
-There is also a relational dimension. Research on children's own perspectives, one of the themes in our review, shows that young people do not always agree with what their parents share about them.
+There is also a relational dimension. Seven of the studies we reviewed asked children and adolescents themselves. Some accepted sharenting when parents posted proud or happy moments, but several studies reported frustration and embarrassment, and a clear wish to be asked for permission first.
 
 ## A Call for Thoughtful Practice
 
